@@ -1,0 +1,4 @@
+
+.teacher-public-page { min-height: 100vh; padding: 24px; background: var(--hero); }
+.teacher-public-header { max-width: 1050px; display: flex; justify-content: space-between; margin: auto; }
+.teacher-public-card { width: min(100%, 540px); margin: 72px auto; padding: clamp(20px, 5vw, 38px); display: grid; gap: 14px; }

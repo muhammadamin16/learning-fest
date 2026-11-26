@@ -1,0 +1,3 @@
+.profile-form { display: grid; gap: 12px; padding: 22px; width: min(100%, 540px); }
+.profile-form label { display: grid; gap: 6px; font-size: .9rem; font-weight: 700; }
+.profile-form [role="status"] { color: var(--accent); }

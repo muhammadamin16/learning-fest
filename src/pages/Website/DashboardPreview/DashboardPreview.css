@@ -1,0 +1,28 @@
+.preview { min-width: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 17px; box-shadow: 0 24px 70px #2454a42e; }
+.preview-top { display: flex; align-items: center; justify-content: space-between; padding: 13px 16px; border-bottom: 1px solid var(--line); font-size: .73rem; color: var(--muted); }
+.dots { display: flex; gap: 5px; }
+.dots i { width: 7px; height: 7px; border-radius: 50%; background: #a5b9e0; }
+.preview-online { color: var(--accent); font-weight: 800; }
+.preview-body { display: grid; grid-template-columns: 48px minmax(0, 1fr); }
+.preview-rail { display: flex; flex-direction: column; align-items: center; gap: 24px; padding-top: 25px; border-right: 1px solid var(--line); }
+.preview-rail svg { width: 17px; height: 17px; color: var(--muted); }
+.preview-rail svg:first-child { color: var(--accent); }
+.preview-content { background: var(--page); padding: 19px; }
+.preview-heading, .preview-chart > div:first-child, .preview-lesson { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.preview-heading h2 { font-size: clamp(1rem, 2vw, 1.4rem); margin-top: 4px; }
+.preview-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 15px 0 10px; }
+.preview-metrics > div, .preview-chart, .preview-lesson { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+.preview-metrics small, .preview-lesson small { display: block; font-size: .66rem; }
+.preview-metrics strong { display: block; font-size: 1.2rem; }
+.preview-chart { font-size: .78rem; }
+.bars { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); align-items: end; gap: 11px; height: 105px; padding-top: 8px; background: repeating-linear-gradient(to top, var(--line) 0 1px, transparent 1px 26px); }
+.bars span { background: linear-gradient(var(--blue), #80aaff); border-radius: 5px 5px 0 0; width: min(100%, 28px); justify-self: center; }
+.chart-labels { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; gap: 11px; color: var(--muted); padding-top: 6px; font-size: .61rem; }
+.preview-lesson { justify-content: flex-start; margin-top: 10px; font-size: .74rem; }
+.preview-lesson > span:last-child { margin-left: auto; font-weight: 800; color: var(--accent); }
+.preview-lesson .feature-icon { width: 34px; height: 34px; }
+@media (max-width: 800px) { .preview { max-width: 570px; } }
+@media (max-width: 470px) {
+  .preview-content { padding: 10px; }
+  .preview-body { grid-template-columns: 32px minmax(0, 1fr); }
+}

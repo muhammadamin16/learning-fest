@@ -1,0 +1,7 @@
+
+.feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.feature { padding: 22px; }
+.feature h3 { margin: 14px 0 6px; }
+.feature p { font-size: .9rem; }
+@media (max-width: 800px) { .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 470px) { .feature-grid { grid-template-columns: 1fr; } }

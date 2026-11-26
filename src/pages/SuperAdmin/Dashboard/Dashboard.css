@@ -1,0 +1,2 @@
+.admin-overview { display: grid; gap: 16px; }
+.admin-overview-actions { display: flex; flex-wrap: wrap; gap: 8px; }

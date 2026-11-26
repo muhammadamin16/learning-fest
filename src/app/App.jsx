@@ -1,33 +1,45 @@
+import './App.css';
 import { useEffect } from 'react';
-import { Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import { Badge, Brand, ThemeButton } from '../components/UI';
-import { Login } from '../features/auth/Login';
+import { Navigate, Outlet, useLocation, useRoutes } from 'react-router-dom';
 import { useSession } from '../features/auth/Session';
 import { accounts, canOpen } from '../features/auth/roles';
-import { Landing } from '../features/landing/Landing';
-import { Workspace } from '../features/workspace/Workspace';
+import { PanelLayout } from '../layouts/PanelLayout/PanelLayout';
+import { Login } from '../pages/Login/Login';
+import { NotFound } from '../pages/NotFound/NotFound';
+import { Website } from '../pages/Website/Website';
+import { TeacherPublicProfile } from '../pages/TeacherPublicProfile/TeacherPublicProfile';
+import { adminPages } from '../pages/SuperAdmin/routes';
+import { teacherPages } from '../pages/TeacherAdmin/routes';
+import { studentPages } from '../pages/StudentDashboard/routes';
 
-function RoleRoute({ required }) {
+function RequireRole({ required }) {
   const { role } = useSession();
   if (!canOpen(role, required)) return <Navigate to={role ? accounts[role].home : '/login'} replace />;
-  return <Workspace role={required} />;
+  return <Outlet />;
 }
 
-function TeacherPublicProfile() {
-  return <main className="auth-page">
-    <div className="auth-header"><Brand /><ThemeButton /></div>
-    <article className="card auth-card"><Badge>Demo profil</Badge><h1>Madina Karimova</h1><p>Ingliz tili o‘qituvchisi. A2 darajasidagi kursda grammatika va kundalik suhbatni mashq qilamiz.</p><Link className="button primary" to="/login">Demo kabinetni ochish</Link></article>
-  </main>;
-}
+const panels = { admin: adminPages, teacher: teacherPages, student: studentPages };
+const routes = [
+  { path: '/', element: <Website /> },
+  { path: '/contact', element: <Website initialSection="contact" /> },
+  { path: '/login', element: <Login /> },
+  { path: '/teachers/madina-karimova', element: <TeacherPublicProfile /> },
+  ...Object.entries(panels).map(([role, pages]) => ({
+    path: accounts[role].home,
+    element: <RequireRole required={role} />,
+    children: [{
+      element: <PanelLayout role={role} pages={pages} />,
+      children: [
+        ...pages,
+        { path: '*', element: <NotFound to={accounts[role].home} label="Kabinetga qaytish" /> },
+      ],
+    }],
+  })),
+  { path: '*', element: <NotFound /> },
+];
 
 export function App() {
   const { pathname } = useLocation();
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
-  return <Routes>
-    <Route path="/" element={<Landing />} />
-    <Route path="/login" element={<Login />} />
-    <Route path="/teachers/madina-karimova" element={<TeacherPublicProfile />} />
-    {Object.entries(accounts).map(([role, { home }]) => <Route key={role} path={home + '/:section?'} element={<RoleRoute required={role} />} />)}
-    <Route path="*" element={<main className="auth-page"><div className="card auth-card"><h1>Sahifa topilmadi</h1><Link className="button primary" to="/">Bosh sahifaga qaytish</Link></div></main>} />
-  </Routes>;
+  return useRoutes(routes);
 }

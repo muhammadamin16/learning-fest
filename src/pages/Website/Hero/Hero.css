@@ -1,0 +1,10 @@
+.hero { padding: clamp(64px, 8vw, 114px) 0; background: radial-gradient(ellipse at 83% 30%, #2563eb20, transparent 56%), var(--hero); border-bottom: 1px solid var(--line); }
+.hero-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(24px, 4vw, 64px); }
+.hero h1 { max-width: 620px; margin: 19px 0; font-size: clamp(2.6rem, 5vw, 4.75rem); line-height: 1.05; letter-spacing: -.075em; font-weight: 800; }
+.hero h1 em { color: var(--accent); font-style: normal; }
+.hero-copy > p { max-width: 505px; font-size: 1.06rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 27px; }
+.hero-actions .button { min-height: 51px; }
+.hero-note { display: flex; align-items: center; gap: 7px; margin-top: 18px; font-size: .85rem; color: var(--muted); }
+.hero-note svg { color: #15803d; }
+@media (max-width: 800px) { .hero-grid { grid-template-columns: 1fr; } }

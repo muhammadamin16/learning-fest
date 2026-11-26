@@ -1,0 +1,9 @@
+.auth-page { min-height: 100vh; padding: 24px; background: var(--hero); }
+.auth-header { max-width: 1050px; display: flex; justify-content: space-between; margin: auto; }
+.auth-card { width: min(100%, 490px); margin: clamp(35px, 9vh, 92px) auto; padding: clamp(22px, 5vw, 38px); }
+.auth-card h1 { font-size: clamp(1.65rem, 4vw, 2rem); letter-spacing: -.05em; margin-bottom: 9px; }
+.auth-card > .button, .auth-card > .badge { margin-block: 12px; }
+.stack { display: grid; gap: 10px; margin-top: 22px; }
+.role-choice { padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--page); display: flex; gap: 10px; align-items: center; text-align: left; }
+.role-choice:hover { border-color: var(--accent); }
+.role-choice > svg { margin-left: auto; color: var(--accent); }

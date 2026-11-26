@@ -1,0 +1,2 @@
+.teacher-students { display: grid; gap: 14px; }
+.teacher-students table { min-width: 420px; }

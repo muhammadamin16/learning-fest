@@ -1,0 +1,2 @@
+.teacher-overview { display: grid; gap: 16px; }
+.teacher-overview-actions { display: flex; flex-wrap: wrap; gap: 8px; }

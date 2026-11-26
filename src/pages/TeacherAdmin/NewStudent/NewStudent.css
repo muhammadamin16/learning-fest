@@ -1,0 +1,3 @@
+.new-student { width: min(100%, 530px); display: grid; gap: 14px; padding: 22px; }
+.new-student label { display: grid; gap: 6px; font-weight: 700; }
+.new-student-actions { display: flex; flex-wrap: wrap; gap: 8px; }

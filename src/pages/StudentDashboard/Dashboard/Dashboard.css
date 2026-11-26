@@ -1,0 +1,2 @@
+.student-overview { display: grid; gap: 16px; }
+.student-overview-actions { display: flex; flex-wrap: wrap; gap: 8px; }

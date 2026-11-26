@@ -1,0 +1,2 @@
+.empty { padding: clamp(12px, 3vw, 22px); }
+.empty h2 { font-size: 1.2rem; margin-bottom: 12px; }

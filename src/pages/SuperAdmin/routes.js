@@ -1,0 +1,21 @@
+import { Dashboard } from './Dashboard/Dashboard';
+import { Teachers } from './Teachers/Teachers';
+import { Students } from './Students/Students';
+import { Calendar } from './Calendar/Calendar';
+import { Finance } from './Finance/Finance';
+import { Plans } from './Plans/Plans';
+import { Requests } from './Requests/Requests';
+import { Notifications } from './Notifications/Notifications';
+import { TeacherStatistics } from './TeacherStatistics/TeacherStatistics';
+
+export const adminPages = [
+  { index: true, title: "Boshqaruv paneli", Component: Dashboard },
+  { path: 'teachers', title: "O‘qituvchilar", Component: Teachers },
+  { path: 'students', title: "O‘quvchilar", Component: Students },
+  { path: 'calendar', title: "Umumiy jadval", Component: Calendar },
+  { path: 'finance', title: "Moliya", Component: Finance },
+  { path: 'plans', title: "Tariflar", Component: Plans },
+  { path: 'requests', title: "Murojaatlar", Component: Requests },
+  { path: 'notifications', title: "Bildirishnomalar", Component: Notifications },
+  { path: 'teachers/madina-karimova', hidden: true, title: "O‘qituvchi statistikasi", Component: TeacherStatistics },
+];

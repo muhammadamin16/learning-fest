@@ -1,0 +1,2 @@
+.online-lessons { display: grid; gap: 14px; }
+.online-lessons > p { max-width: 65ch; }

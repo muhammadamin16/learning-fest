@@ -1,0 +1,7 @@
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: .9rem; }
+th, td { padding: 13px; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+th { color: var(--muted); background: var(--page); }
+.search { display: flex; align-items: center; gap: 7px; padding: 12px; }
+.search input { max-width: 290px; }
+.table-empty { padding: 12px; }

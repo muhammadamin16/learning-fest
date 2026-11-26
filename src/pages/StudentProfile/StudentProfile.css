@@ -1,0 +1,3 @@
+.student-profile { display: flex; align-items: start; flex-wrap: wrap; gap: 14px; }
+.student-profile-support { max-width: 290px; padding: 18px; display: grid; gap: 9px; }
+.student-profile-support h2 { font-size: 1.25rem; }
