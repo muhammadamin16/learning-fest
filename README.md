@@ -25,10 +25,16 @@ Repo allaqachon yuklangan bo‘lsa, papka ichida `git pull origin main` ishlatin
 ## Frontend imkoniyatlari
 
 - Super Admin va Teacher Admin uchun akkauntlar, sanalar, status, bloklash, arxivlash, qurilmalar limiti, tahrirlash, tasdiqlab o‘chirish va vaqtinchalik parol berish.
-- Kurslar, guruhlar, darslar, jadval, vazifalar, davomat, test yozuvlari, progress, moliya va tariflar uchun qo‘shish, tahrirlash va o‘chirish.
+- Kurslar, guruhlar, darslar, jadval, vazifalar, davomat, imtihonlar, progress, moliya va tariflar uchun qo‘shish, tahrirlash va o‘chirish.
 - O‘quvchi kabinetida biriktirilgan kurs, dars materiallari, guruh jadvali, to‘lovlar va progress. Matn yoki havola orqali vazifa topshirish, Teacher Admin’da baholash va izoh yozish.
 - Brauzer ichidagi o‘qituvchi–o‘quvchi yozishmalari, obuna so‘rovlari va sayt arizalarini ko‘rib chiqish.
 - Super Admin o‘qituvchi nomini bosib jadval, davomat, progress va moliya statistikalarini ko‘radi.
+- O‘qituvchi darsga modul, tartib raqami, matn, material va to‘g‘ridan-to‘g‘ri video fayl havolasini qo‘shadi. O‘quvchi darsni tugatganda keyingisi ochiladi va progress saqlanadi.
+- Imtihonlarda savol va variantlar, vaqt va urinish limiti bor. Variantli savollar mahalliy hisoblanadi. Matnli va amaliy javoblarni o‘qituvchi tekshiradi.
+- Oylik kalendar fan va guruh bo‘yicha filtrlanadi. O‘quvchi biriktirilgan darsning havolasidan uchrashuvni ochadi.
+- Moliya hisobotlari XLSX formatida yuklab olinadi. PDF uchun **PDF / Chop etish** oynasida brauzerdagi PDF saqlash variantidan foydalaning. To‘lov yozuvlari fiskal tizimga ulanmagan.
+- Profil rasmi va bildirishnoma sozlamalari mahalliy saqlanadi. Til tanlovida o‘zbekcha, ruscha va inglizcha variantlar mavjud. Menyu, ommaviy sahifa va asosiy yangi oqimlar tarjima qilingan. Eski modullardagi ayrim maydonlar va foydalanuvchi kiritgan ma’lumotlar asl tilda ko‘rinadi.
+- Panel sarlavhasidagi qidiruv tugmasi orqali bo‘limlar va joriy rolga tegishli yozuvlarni topish mumkin.
 
 ## Tuzilma
 
@@ -38,7 +44,7 @@ Repo allaqachon yuklangan bo‘lsa, papka ichida `git pull origin main` ishlatin
 
 Akkaunt, sessiya va yozuvlar shu brauzerda saqlanadi. Vaqtinchalik parol bir marta ko‘rsatiladi, saqlashda parolning ochiq matni o‘rniga Web Crypto orqali hosil qilingan xesh ishlatiladi. Parol amallari uchun localhost yoki HTTPS kerak. Mahalliy rol tanlash va brauzer xotirasi ishlab chiqarish muhiti uchun autentifikatsiya yoki ruxsat nazorati bo‘lib xizmat qilmaydi.
 
-Turli qurilmalarda ishlash, haqiqiy avtorizatsiya, fayl yuklash, imtihonni avtomatik tekshirish, to‘lovlar va tashqi bildirishnomalar serverga ulanish bosqichida bajariladi.
+Turli qurilmalarda ishlash, haqiqiy avtorizatsiya, fayllarni serverga yuklash, to‘lovlar, email/SMS tasdiqlash va tashqi bildirishnomalar serverga ulanish bosqichida bajariladi. Imtihonlarning mahalliy natijasi nazorat qilinadigan imtihon uchun server tekshiruvi bilan almashtiriladi.
 
 ## Tekshiruv
 

@@ -103,7 +103,7 @@ export function teacherProfile(slug) {
   if (schedule) details.lessons = schedule.filter(item => item.date).map(item => ({
     date: item.date, title: item.name, group: item.group || '—', time: [item.start, item.end].filter(Boolean).join(' – '),
     day: new Date(item.date + 'T12:00:00').toLocaleDateString('uz-UZ', { weekday: 'long' }),
-    format: item.url ? 'Onlayn' : 'Jadval', status: item.status,
+    format: item.url ? 'Onlayn' : 'Jadval', status: item.status, url: item.url, subject: item.subject,
   }));
   if (finance) {
     const paid = finance.filter(item => item.type !== 'Xarajat' && item.status === 'To‘langan');

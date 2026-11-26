@@ -1,3 +1,4 @@
+import { useLocale } from '../../features/locale/Locale';
 import './UI.css';
 import { Link } from 'react-router-dom';
 import { Moon, Sun } from 'lucide-react';
@@ -8,8 +9,9 @@ export function Brand() {
 }
 
 export function ThemeButton() {
+  const { t } = useLocale();
   const { dark, setDark } = useSession();
-  return <button className="icon-button" type="button" aria-label={dark ? 'Yorug‘ rejim' : 'Tungi rejim'} onClick={() => setDark(!dark)}>{dark ? <Sun size={18} /> : <Moon size={18} />}</button>;
+  return <button className="icon-button" type="button" aria-label={t(dark ? 'Yorug‘ rejim' : 'Tungi rejim')} onClick={() => setDark(!dark)}>{dark ? <Sun size={18} /> : <Moon size={18} />}</button>;
 }
 
 export function Badge({ children }) {
@@ -17,7 +19,8 @@ export function Badge({ children }) {
 }
 
 export function Empty({ title, children }) {
-  return <div className="card empty"><h2>{title}</h2><p>{children}</p></div>;
+  const { t } = useLocale();
+  return <div className="card empty"><h2>{t(title)}</h2><p>{children}</p></div>;
 }
 
 export function Progress({ value, label }) {

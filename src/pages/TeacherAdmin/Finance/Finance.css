@@ -1,1 +1,6 @@
 .teacheradmin-finance { min-width: 0; }
+.teacher-finance-report, .teacher-payment-card, .teacher-payment-card label { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.teacher-payment-card { padding: clamp(14px, 3vw, 22px); }
+.teacher-payment-card h2 { font-size: 1.18rem; }
+.teacher-payment-card label { width: min(100%, 320px); font-weight: 700; }
+.teacher-payment-card select { font: inherit; padding: 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--page); color: var(--text); }

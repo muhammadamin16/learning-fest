@@ -1,3 +1,4 @@
+import { useLocale } from '../../../features/locale/Locale';
 import './Homework.css';
 import { RecordManager } from '../../../components/RecordManager/RecordManager';
 
@@ -10,5 +11,6 @@ const submissionFields = [
 ];
 
 export function Homework() {
-  return <section className="teacheradmin-homework"><RecordManager collection="homework" fields={fields} seed={seed} /><h2>Topshirilgan ishlar</h2><RecordManager collection="submissions" fields={submissionFields} allowAdd={false} /></section>;
+  const { t } = useLocale();
+  return <section className="teacheradmin-homework"><RecordManager collection="homework" fields={fields} seed={seed} /><h2>{t('Topshirilgan ishlar')}</h2><RecordManager collection="submissions" fields={submissionFields} allowAdd={false} /></section>;
 }

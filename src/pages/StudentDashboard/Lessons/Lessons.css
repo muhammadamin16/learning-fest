@@ -1,1 +1,14 @@
-.student-lessons table { min-width: 324px; }
+.lesson-workspace { display: grid; grid-template-columns: minmax(210px, 1fr) minmax(0, 2.45fr); align-items: start; gap: 16px; }
+.lesson-outline, .lesson-detail { display: grid; gap: 15px; padding: clamp(14px, 3vw, 24px); }
+.lesson-outline h2 { font-size: 1.15rem; }
+.lesson-outline ol { display: grid; gap: 6px; list-style: none; padding: 0; margin: 0; }
+.lesson-outline h3 { font-size: .77rem; color: var(--muted); padding: 8px; }
+.lesson-outline button { width: 100%; border: 0; padding: 9px; border-radius: 8px; display: flex; text-align: left; align-items: center; gap: 7px; background: transparent; }
+.lesson-outline button svg { flex: none; }
+.lesson-outline button[aria-current] { color: var(--accent); background: var(--tint); font-weight: 800; }
+.lesson-outline button:disabled, .lesson-controls button:disabled { opacity: .48; cursor: default; }
+.lesson-detail video { width: 100%; max-height: 480px; background: #101827; border-radius: 11px; }
+.lesson-description { white-space: pre-wrap; overflow-wrap: anywhere; }
+.lesson-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+.lesson-done { display: inline-flex; gap: 5px; align-items: center; font-weight: 800; color: var(--accent); }
+@media (max-width: 720px) { .lesson-workspace { grid-template-columns: minmax(0, 1fr); } }

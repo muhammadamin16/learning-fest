@@ -1,0 +1,15 @@
+.month-calendar { display: grid; gap: 15px; min-width: 0; padding: clamp(13px, 3vw, 23px); }
+.month-toolbar, .month-event { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+.month-toolbar h2 { font-size: clamp(1.15rem, 3vw, 1.6rem); }
+.month-filters { display: flex; flex-wrap: wrap; gap: 10px; }
+.month-filters label { display: grid; gap: 4px; font-size: .85rem; font-weight: 700; }
+.month-filters select { min-width: 105px; border: 1px solid var(--line); border-radius: 8px; padding: 6px; background: var(--surface); color: var(--text); font: inherit; }
+.month-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.month-weekday { padding: 5px 0; text-align: center; font-size: .78rem; color: var(--muted); font-weight: 800; }
+.month-grid button { display: grid; place-content: center; min-height: clamp(40px, 6vw, 70px); text-align: center; border: 1px solid var(--line); border-radius: 7px; background: var(--page); padding: 4px 1px; }
+.month-grid button[aria-pressed="true"] { background: var(--tint); border-color: var(--accent); color: var(--accent); font-weight: 800; }
+.month-grid button small { color: var(--accent); font-size: .69rem; }
+.month-events { display: grid; gap: 8px; }
+.month-event { padding: 10px 0; border-top: 1px solid var(--line); }
+.month-event p { font-size: .86rem; }
+@media (max-width: 480px) { .month-count-label { display: none; } }

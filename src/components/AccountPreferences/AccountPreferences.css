@@ -1,0 +1,7 @@
+.account-preferences { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); align-items: start; gap: 14px; }
+.preference-card, .preference-card form, .preference-card label { display: grid; gap: 8px; }
+.preference-card { padding: 16px; }
+.preference-card h2 { font-size: 1.15rem; }
+.preference-card label { font-size: .86rem; font-weight: 700; }
+.preference-card .preference-switch { display: flex; align-items: center; gap: 8px; }
+.preference-switch input { width: auto; accent-color: var(--blue); }

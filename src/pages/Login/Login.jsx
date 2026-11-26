@@ -1,3 +1,5 @@
+import { LanguageSwitcher } from '../../components/LanguageSwitcher/LanguageSwitcher';
+import { useLocale } from '../../features/locale/Locale';
 import './Login.css';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -10,6 +12,7 @@ import { authenticate, listAccounts, saveAccount, withPassword } from '../../dat
 const icons = { admin: ShieldCheck, teacher: BookOpen, student: GraduationCap };
 
 export function Login() {
+  const { t } = useLocale();
   const { signIn, openLocalWorkspace } = useSession();
   const navigate = useNavigate();
   const [error, setError] = useState('');
@@ -52,17 +55,17 @@ export function Login() {
   }
 
   return <main className="auth-page">
-    <div className="auth-header"><Brand /><ThemeButton /></div>
+    <div className="auth-header"><Brand /><LanguageSwitcher /><ThemeButton /></div>
     <section className="card auth-card">
-      <h1>{change ? 'Yangi parol o‘rnating' : 'Learning Fest’ga kirish'}</h1>
+      <h1>{t(change ? 'Yangi parol o‘rnating' : 'Learning Fest’ga kirish')}</h1>
       <form className="login-fields" onSubmit={submit} key={change ? 'change' : 'login'}>
-        {!change && <label>Login<input name="login" required autoComplete="username" /></label>}
-        <label>{change ? 'Yangi parol' : 'Parol'}<input name="password" type="password" minLength={change ? 10 : undefined} maxLength={128} required autoComplete={change ? 'new-password' : 'current-password'} /></label>
-        <button className="button primary" disabled={pending}>{change ? 'Parolni saqlash' : 'Kirish'}</button>
+        {!change && <label>{t('Login')}<input name="login" required autoComplete="username" /></label>}
+        <label>{t(change ? 'Yangi parol' : 'Parol')}<input name="password" type="password" minLength={change ? 10 : undefined} maxLength={128} required autoComplete={change ? 'new-password' : 'current-password'} /></label>
+        <button className="button primary" disabled={pending}>{t(change ? 'Parolni saqlash' : 'Kirish')}</button>
       </form>
       {error && <p role="alert">{error}</p>}
-      {!change && <details className="local-access"><summary>Mahalliy ish maydonini ochish</summary>
-        <p>Faqat joriy brauzerdagi ma’lumotlar bilan ishlaydi.</p>
+      {!change && <details className="local-access"><summary>{t('Mahalliy ish maydonini ochish')}</summary>
+        <p>{t('Faqat joriy brauzerdagi ma’lumotlar bilan ishlaydi.')}</p>
         <div className="stack">
           {Object.entries(accounts).map(([role, account]) => {
             const Icon = icons[role];
@@ -73,7 +76,7 @@ export function Login() {
               } catch (failure) {
                 setError(failure.message);
               }
-            }}><span className="feature-icon"><Icon size={20} /></span><strong>{account.label}</strong><ArrowRight size={18} /></button>;
+            }}><span className="feature-icon"><Icon size={20} /></span><strong>{t(account.label)}</strong><ArrowRight size={18} /></button>;
           })}
         </div>
       </details>}

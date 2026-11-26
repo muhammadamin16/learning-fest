@@ -1,1 +1,4 @@
-.teacheradmin-exams { min-width: 0; }
+.teacheradmin-exams, .exam-author-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 15px; }
+.teacheradmin-exams h2 { font-size: 1.2rem; }
+.exam-author-panel label { display: grid; gap: 6px; }
+.exam-author-panel > label select { width: min(100%, 320px); font: inherit; padding: 9px; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }

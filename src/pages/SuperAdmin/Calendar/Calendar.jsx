@@ -1,11 +1,13 @@
 import './Calendar.css';
-import { Table } from '../../../components/Table/Table';
+import { MonthCalendar } from '../../../components/MonthCalendar/MonthCalendar';
 import { listAccounts, teacherProfile } from '../../../data/localAccounts';
 
 export function Calendar() {
-  const rows = listAccounts().filter(item => item.role === 'teacher').flatMap(item => {
+  const events = listAccounts().filter(item => item.role === 'teacher').flatMap(item => {
     const teacher = teacherProfile(item.id);
-    return teacher.lessons.map(lesson => [lesson.date, teacher.name, lesson.title, lesson.group, lesson.time, lesson.status]);
-  }).sort((left, right) => left[0].localeCompare(right[0]));
-  return <section className="admin-calendar"><Table columns={['Sana', 'O‘qituvchi', 'Dars', 'Guruh', 'Vaqt', 'Holat']} rows={rows} /></section>;
+    return teacher.lessons.map(lesson => ({
+      ...lesson, teacher: teacher.name, subject: lesson.subject || teacher.subject, name: lesson.title,
+    }));
+  });
+  return <section className="admin-calendar"><MonthCalendar events={events} /></section>;
 }

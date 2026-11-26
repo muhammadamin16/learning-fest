@@ -1,3 +1,4 @@
+import { lazy } from 'react';
 import { Messages } from "./Messages/Messages";
 import { NewStudent } from './NewStudent/NewStudent';
 import { Progress } from './Progress/Progress';
@@ -7,14 +8,15 @@ import { Students } from './Students/Students';
 import { Courses } from './Courses/Courses';
 import { Groups } from './Groups/Groups';
 import { Lessons } from './Lessons/Lessons';
-import { Calendar } from './Calendar/Calendar';
 import { Sessions } from './Sessions/Sessions';
 import { Homework } from './Homework/Homework';
 import { Attendance } from './Attendance/Attendance';
-import { Exams } from './Exams/Exams';
-import { Finance } from './Finance/Finance';
 import { Subscription } from './Subscription/Subscription';
 import { Profile } from './Profile/Profile';
+
+const Exams = lazy(() => import('./Exams/Exams').then(module => ({ default: module.Exams })));
+const Calendar = lazy(() => import('./Calendar/Calendar').then(module => ({ default: module.Calendar })));
+const Finance = lazy(() => import('./Finance/Finance').then(module => ({ default: module.Finance })));
 
 export const teacherPages = [
   { path: 'students/new', title: "O‘quvchi qo‘shish", hidden: true, Component: NewStudent },

@@ -1,3 +1,6 @@
+import { useLocale } from '../../../features/locale/Locale';
+import { AccountPreferences } from '../../../components/AccountPreferences/AccountPreferences';
+import { readStorage } from '../../../lib/storage';
 import './Profile.css';
 import { useState } from 'react';
 import { ArrowUpRight, Eye } from 'lucide-react';
@@ -9,23 +12,26 @@ import { teacherProfile } from '../../../data/localAccounts';
 import { useSession } from '../../../features/auth/Session';
 
 export function Profile() {
+  const { t } = useLocale();
   const { session } = useSession();
+  const [avatar, setAvatar] = useState(() => readStorage('learning-fest.avatar.' + session.userId, null));
   const teacher = teacherProfile(session.userId);
   const [name, setName] = useState(teacher?.name ?? session.name);
-  if (!teacher) return <p>Profil topilmadi.</p>;
+  if (!teacher) return <p>{t('Profil topilmadi.')}</p>;
   const publicPath = '/teachers/' + teacher.slug;
 
   return <section className="teacher-profile">
-    <ProfileBanner initials={name.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join('')} name={name} label="O‘qituvchi profili" detail={[teacher.subject, teacher.plan].filter(Boolean).join(' · ')} />
+    <ProfileBanner avatar={avatar} initials={name.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join('')} name={name} label={t('O‘qituvchi profili')} detail={[teacher.subject, teacher.plan].filter(Boolean).join(' · ')} />
     <div className="teacher-profile-grid">
       <ProfileForm role="teacher" fields={['name', 'subject', 'experience', 'phone', 'email', 'bio']} onSave={details => setName(details.name)} />
       <aside className="card teacher-profile-public">
         <span className="feature-icon"><Eye size={20} /></span>
-        <h2>Ommaviy profil</h2>
+        <h2>{t('Ommaviy profil')}</h2>
         <p>O‘quvchilar ko‘radigan profilni oching.</p>
-        <Link className="button secondary" to={publicPath}>Ommaviy profilni ko‘rish <ArrowUpRight size={16} /></Link>
+        <Link className="button secondary" to={publicPath}>{t('Ommaviy profilni ko‘rish')} <ArrowUpRight size={16} /></Link>
       </aside>
     </div>
+    <AccountPreferences avatar={avatar} onAvatar={setAvatar} />
     <PasswordSettings />
   </section>;
 }

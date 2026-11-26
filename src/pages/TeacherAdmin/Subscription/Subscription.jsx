@@ -1,3 +1,4 @@
+import { useLocale } from '../../../features/locale/Locale';
 import './Subscription.css';
 import { useState } from 'react';
 import { useSession } from '../../../features/auth/Session';
@@ -6,6 +7,7 @@ import { availablePlans } from '../../../data/localPlans';
 import { listRecords, recordKey, updateRecords } from '../../../data/localRecords';
 
 export function Subscription() {
+  const { t } = useLocale();
   const { session } = useSession();
   const account = listAccounts().find(item => item.id === session.userId);
   const plans = availablePlans();
@@ -30,14 +32,14 @@ export function Subscription() {
   }
 
   return <section className="teacher-subscription">
-    <div className="card account-editor"><h2>Joriy obuna</h2><p>Tarif: {account?.plan || 'Belgilanmagan'}</p><p>Amal qilish muddati: {account?.subscriptionEnd || 'Belgilanmagan'}</p></div>
+    <div className="card account-editor"><h2>{t('Joriy obuna')}</h2><p>Tarif: {account?.plan || 'Belgilanmagan'}</p><p>Amal qilish muddati: {account?.subscriptionEnd || 'Belgilanmagan'}</p></div>
     <form className="card account-editor" onSubmit={submit}>
-      <h2>Obuna bo‘yicha so‘rov</h2>
+      <h2>{t('Obuna bo‘yicha so‘rov')}</h2>
       <div className="account-fields">
-        <label>Tarif<select name="plan" required><option value="">Tanlang</option>{plans.map(plan => <option key={plan.id} value={plan.id}>{plan.name}</option>)}</select></label>
-        <label>Amal<select name="action"><option>Tarifni almashtirish</option><option>Obunani uzaytirish</option></select></label>
+        <label>{t('Tarif')}<select name="plan" required><option value="">{t('Tanlang')}</option>{plans.map(plan => <option key={plan.id} value={plan.id}>{plan.name}</option>)}</select></label>
+        <label>{t('Amal')}<select name="action"><option value="Tarifni almashtirish">{t('Tarifni almashtirish')}</option><option value="Obunani uzaytirish">{t('Obunani uzaytirish')}</option></select></label>
       </div>
-      <button className="button primary">So‘rov yuborish</button>
+      <button className="button primary">{t('So‘rov yuborish')}</button>
       {status && <p role="status">{status}</p>}
     </form>
   </section>;

@@ -1,3 +1,4 @@
+import { useLocale } from '../../../features/locale/Locale';
 import './Features.css';
 import { BarChart3, CalendarDays, ClipboardList, Coins, GraduationCap, Video } from 'lucide-react';
 
@@ -12,7 +13,8 @@ const features = [
 ];
 
 export function Features() {
-  return <section id="features" className="section container"><div className="section-intro"><h2>Ta’lim jarayonini bir joydan boshqaring</h2><p>Kursni rejalashtirishdan o‘quvchilar natijalarigacha.</p></div>
-        <div className="feature-grid">{features.map(([Icon, title, description]) => <article className="card feature" key={title}><span className="feature-icon"><Icon size={22} /></span><h3>{title}</h3><p>{description}</p></article>)}</div>
+  const { t } = useLocale();
+  return <section id="features" className="section container"><div className="section-intro"><h2>{t('Ta’lim jarayonini bir joydan boshqaring')}</h2><p>{t('Kursni rejalashtirishdan o‘quvchilar natijalarigacha.')}</p></div>
+        <div className="feature-grid">{features.map(([Icon, title, description]) => <article className="card feature" key={title}><span className="feature-icon"><Icon size={22} /></span><h3>{t(title)}</h3><p>{t(description)}</p></article>)}</div>
       </section>;
 }

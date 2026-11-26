@@ -1,0 +1,6 @@
+.page-state { display: grid; gap: 13px; padding: 22px; }
+.page-state h2 { font-size: 1.25rem; }
+.skeleton-line { width: min(100%, 480px); height: 15px; border-radius: 6px; background: var(--tint); animation: page-pulse 1.25s ease-in-out infinite alternate; }
+.skeleton-line:last-child { width: min(70%, 300px); }
+@keyframes page-pulse { to { opacity: .42; } }
+@media (prefers-reduced-motion: reduce) { .skeleton-line { animation: none; } }

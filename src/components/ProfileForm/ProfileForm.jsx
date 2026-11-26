@@ -1,3 +1,4 @@
+import { useLocale } from '../../features/locale/Locale';
 import { useState } from 'react';
 import { useSession } from '../../features/auth/Session';
 import { listAccounts, saveAccount } from '../../data/localAccounts';
@@ -14,6 +15,7 @@ const labels = {
 };
 
 export function ProfileForm({ role, fields, onSave }) {
+  const { t } = useLocale();
   const { session } = useSession();
   const [values, setValues] = useState(() => {
     const account = listAccounts().find(item => item.id === session.userId);
@@ -41,8 +43,8 @@ export function ProfileForm({ role, fields, onSave }) {
   }
 
   return <form className="card profile-form" onSubmit={save}>
-    <h2>Shaxsiy ma’lumotlar</h2>
-    <p className="profile-form-intro">O‘zgarishlar shu brauzerda saqlanadi.</p>
+    <h2>{t('Shaxsiy ma’lumotlar')}</h2>
+    <p className="profile-form-intro">{t('O‘zgarishlar shu brauzerda saqlanadi.')}</p>
     {fields.map(field => {
       const props = {
         value: values[field] ?? '',
@@ -52,13 +54,13 @@ export function ProfileForm({ role, fields, onSave }) {
         },
       };
       const type = { email: 'email', phone: 'tel', birthday: 'date' }[field] ?? 'text';
-      return <label key={field} className={field === 'bio' ? 'profile-form-bio' : undefined}>{labels[field]}
+      return <label key={field} className={field === 'bio' ? 'profile-form-bio' : undefined}>{t(labels[field])}
         {field === 'bio'
           ? <textarea {...props} rows={3} maxLength={600} />
           : <input {...props} type={type} maxLength={100} required={field === 'name'} />}
       </label>;
     })}
-    <button className="button primary">Saqlash</button>
+    <button className="button primary">{t('Saqlash')}</button>
     {status && <p role="status">{status}</p>}
   </form>;
 }

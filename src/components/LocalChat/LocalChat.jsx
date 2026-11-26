@@ -1,9 +1,11 @@
+import { useLocale } from '../../features/locale/Locale';
 import { useEffect, useState } from 'react';
 import { listRecords, recordKey, updateRecords } from '../../data/localRecords';
 import { useSession } from '../../features/auth/Session';
 import './LocalChat.css';
 
 export function LocalChat({ studentId, teacherId }) {
+  const { t } = useLocale();
   const { session } = useSession();
   const key = recordKey('messages', studentId + '.' + teacherId);
   const [messages, setMessages] = useState(() => listRecords(key));
@@ -33,12 +35,12 @@ export function LocalChat({ studentId, teacherId }) {
   }
 
   return <section className="card local-chat">
-    <h2>Xabarlar</h2>
-    <p>Yozishmalar shu brauzerdagi o‘qituvchi va o‘quvchi kabinetlari orasida ko‘rinadi.</p>
+    <h2>{t('Xabarlar')}</h2>
+    <p>{t('Yozishmalar shu brauzerdagi o‘qituvchi va o‘quvchi kabinetlari orasida ko‘rinadi.')}</p>
     {messages.length ? <ul>{messages.map(item => <li key={item.id} className={item.sender === session.userId ? 'mine' : undefined}>
       <strong>{item.name}</strong><p>{item.body}</p><small>{new Date(item.at).toLocaleString('uz-UZ')}</small>
-    </li>)}</ul> : <p>Hozircha xabar yo‘q.</p>}
-    <form onSubmit={send}><label>Xabar<textarea name="body" rows={3} maxLength={2000} required /></label><button className="button primary">Yuborish</button></form>
+    </li>)}</ul> : <p>{t('Hozircha xabar yo‘q.')}</p>}
+    <form onSubmit={send}><label>{t('Xabar')}<textarea name="body" rows={3} maxLength={2000} required /></label><button className="button primary">{t('Yuborish')}</button></form>
     {error && <p role="alert">{error}</p>}
   </section>;
 }

@@ -60,3 +60,9 @@
   .workspace-title { flex-wrap: wrap; }
   .workspace-header .nav-actions { gap: 7px; }
 }
+@media (max-width: 390px) {
+  .workspace-header { padding-inline: 10px; gap: 6px; }
+  .workspace-header .nav-actions { gap: 4px; }
+  .workspace-header .nav-actions .icon-button, .workspace-header .avatar { width: 33px; height: 35px; }
+  .workspace-role { font-size: .78rem; overflow-wrap: anywhere; }
+}

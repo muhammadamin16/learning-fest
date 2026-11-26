@@ -1,13 +1,15 @@
+import { lazy } from 'react';
 import { Sessions } from "./Sessions/Sessions";
 import { Dashboard } from './Dashboard/Dashboard';
 import { Teachers } from './Teachers/Teachers';
 import { Students } from './Students/Students';
-import { Calendar } from './Calendar/Calendar';
-import { Finance } from './Finance/Finance';
 import { Plans } from './Plans/Plans';
 import { Requests } from './Requests/Requests';
 import { Notifications } from './Notifications/Notifications';
 import { TeacherStatistics } from './TeacherStatistics/TeacherStatistics';
+
+const Calendar = lazy(() => import('./Calendar/Calendar').then(module => ({ default: module.Calendar })));
+const Finance = lazy(() => import('./Finance/Finance').then(module => ({ default: module.Finance })));
 
 export const adminPages = [
   { index: true, title: "Boshqaruv paneli", Component: Dashboard },

@@ -1,15 +1,7 @@
 
 .pricing-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.price { padding: 22px; }
 .price li { font-size: .9rem; }
-.price { padding: 22px; }
-.feature h3 { margin: 14px 0 6px; }
-.feature p, .price li { font-size: .9rem; }
-.tinted { background: var(--tint); }
-.split { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
-.split .button { margin-top: 15px; }
-.steps { display: grid; gap: 14px; padding-left: 28px; font-weight: 700; }
-.price { display: flex; flex-direction: column; gap: 7px; }
+.price { padding: 22px; display: flex; flex-direction: column; gap: 7px; }
 .price > strong { font-size: 1.3rem; }
 .price ul { padding: 0; list-style: none; flex: 1; }
 .price li { display: flex; align-items: start; gap: 7px; margin: 8px 0; }

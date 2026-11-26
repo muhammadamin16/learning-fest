@@ -1,3 +1,4 @@
+import { useLocale } from '../../../features/locale/Locale';
 import './Notifications.css';
 import { RecordManager } from '../../../components/RecordManager/RecordManager';
 
@@ -7,8 +8,9 @@ const fields = [
 ];
 
 export function Notifications() {
+  const { t } = useLocale();
   return <section className="admin-notifications">
-    <h2>Obuna so‘rovlari</h2>
+    <h2>{t('Obuna so‘rovlari')}</h2>
     <RecordManager collection="subscription-requests" fields={fields} allowAdd={false} />
   </section>;
 }

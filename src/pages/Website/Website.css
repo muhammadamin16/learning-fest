@@ -2,9 +2,9 @@
 .section-intro { text-align: center; margin: 0 auto 30px; }
 .section-intro p, .split h2 + p { margin-top: 12px; }
 .tinted { background: var(--tint); }
-.split { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: start; }
 .split .button { margin-top: 15px; }
 @media (max-width: 800px) {
   .container { width: calc(100% - 36px); }
-  .split { grid-template-columns: 1fr; }
+  .split { grid-template-columns: minmax(0, 1fr); }
 }

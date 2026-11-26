@@ -1,8 +1,9 @@
 import './App.css';
-import { useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 import { Navigate, Outlet, useLocation, useRoutes } from 'react-router-dom';
 import { useSession } from '../features/auth/Session';
 import { accounts, canOpen } from '../features/auth/roles';
+import { PageBoundary, PageLoading } from '../components/PageState/PageState';
 import { PanelLayout } from '../layouts/PanelLayout/PanelLayout';
 import { Login } from '../pages/Login/Login';
 import { NotFound } from '../pages/NotFound/NotFound';
@@ -41,5 +42,6 @@ const routes = [
 export function App() {
   const { pathname } = useLocation();
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
-  return useRoutes(routes);
+  const page = useRoutes(routes);
+  return <PageBoundary><Suspense fallback={<PageLoading />}>{page}</Suspense></PageBoundary>;
 }

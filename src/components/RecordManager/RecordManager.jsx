@@ -1,3 +1,4 @@
+import { useLocale } from '../../features/locale/Locale';
 import { useState } from 'react';
 import { Pencil, Plus, Trash2 } from 'lucide-react';
 import { listRecords, recordKey, updateRecords } from '../../data/localRecords';
@@ -5,7 +6,8 @@ import { useSession } from '../../features/auth/Session';
 import { Table } from '../Table/Table';
 import './RecordManager.css';
 
-export function RecordManager({ collection, fields, seed = [], allowAdd = true, storageKey }) {
+export function RecordManager({ collection, fields, seed = [], allowAdd = true, storageKey, onChange, validate, header }) {
+  const { t } = useLocale();
   const { session } = useSession();
   const key = storageKey ?? recordKey(collection, session.userId);
   const initial = session.userId === 'admin' || session.userId === 'madina-karimova' ? seed : [];
@@ -20,6 +22,7 @@ export function RecordManager({ collection, fields, seed = [], allowAdd = true, 
     try {
       updateRecords(key, next);
       setRecords(next);
+      onChange?.(next);
       setEditing(null);
       setDeleting(null);
       setError('');
@@ -35,6 +38,11 @@ export function RecordManager({ collection, fields, seed = [], allowAdd = true, 
       setError(fields[0][1] + ' maydonini to‘ldiring.');
       return;
     }
+    const validationError = validate?.(values);
+    if (validationError) {
+      setError(validationError);
+      return;
+    }
     if (editing.id) {
       store(records.map(item => item.id === editing.id ? { ...item, ...values } : item));
     } else {
@@ -43,23 +51,24 @@ export function RecordManager({ collection, fields, seed = [], allowAdd = true, 
   }
 
   return <section className="record-manager">
-    {allowAdd && <button className="button primary" type="button" onClick={() => { setEditing({}); setDeleting(null); setError(''); }}><Plus size={17} /> Qo‘shish</button>}
+    {header?.(records)}
+    {allowAdd && <button className="button primary" type="button" onClick={() => { setEditing({}); setDeleting(null); setError(''); }}><Plus size={17} /> {t('Qo‘shish')}</button>}
     {error && <p role="alert">{error}</p>}
     {editing && <form className="card account-editor" onSubmit={save} key={editing.id ?? 'new'}>
-      <h2>{editing.id ? 'Tahrirlash' : 'Yangi yozuv'}</h2>
+      <h2>{t(editing.id ? 'Tahrirlash' : 'Yangi yozuv')}</h2>
       <div className="account-fields">
-        {fields.map(([name, label, type = 'text'], index) => <label key={name}>{label}
+        {fields.map(([name, label, type = 'text'], index) => <label key={name}>{t(label)}
           {Array.isArray(type)
-            ? <select aria-label={label} name={name} defaultValue={editing[name] ?? type[0]}>{type.map(option => <option key={option}>{option}</option>)}</select>
+            ? <select aria-label={t(label)} name={name} defaultValue={editing[name] ?? type[0]}>{type.map(option => <option key={option} value={option}>{t(option)}</option>)}</select>
             : type === 'multiline' ? <textarea name={name} rows={3} defaultValue={editing[name] ?? ''} maxLength={3000} />
             : <input name={name} type={type} required={index === 0} defaultValue={editing[name] ?? ''} min={type === 'number' ? 0 : undefined} maxLength={250} />}
         </label>)}
       </div>
-      <div className="account-actions"><button className="button primary">Saqlash</button><button type="button" className="button secondary" onClick={() => { setEditing(null); setError(''); }}>Bekor qilish</button></div>
+      <div className="account-actions"><button className="button primary">{t('Saqlash')}</button><button type="button" className="button secondary" onClick={() => { setEditing(null); setError(''); }}>{t('Bekor qilish')}</button></div>
     </form>}
-    {deleting && <div className="card account-editor" role="group" aria-label="O‘chirishni tasdiqlash">
+    {deleting && <div className="card account-editor" role="group" aria-label={t('O‘chirishni tasdiqlash')}>
       <p><strong>{deleting[fields[0][0]]}</strong> yozuvi o‘chirilsinmi?</p>
-      <div className="account-actions"><button type="button" className="button danger" onClick={() => store(records.filter(item => item.id !== deleting.id))}>O‘chirishni tasdiqlash</button><button type="button" className="button secondary" onClick={() => setDeleting(null)}>Bekor qilish</button></div>
+      <div className="account-actions"><button type="button" className="button danger" onClick={() => store(records.filter(item => item.id !== deleting.id))}>{t('O‘chirishni tasdiqlash')}</button><button type="button" className="button secondary" onClick={() => setDeleting(null)}>{t('Bekor qilish')}</button></div>
     </div>}
     <Table columns={[...columns, 'Amallar']} rows={rows} renderCell={(value, column, row) => {
       if (column !== fields.length) return value;

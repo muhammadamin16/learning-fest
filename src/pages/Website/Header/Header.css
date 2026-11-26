@@ -17,3 +17,16 @@
   .site-nav { gap: 9px; }
   .nav-actions { gap: 7px; }
 }
+@media (max-width: 415px) {
+  .site-nav { gap: 6px; width: calc(100% - 22px); }
+  .site-nav .brand { gap: 4px; font-size: .98rem; }
+  .site-nav .brand img { width: 28px; height: 28px; }
+  .site-nav .nav-actions { gap: 4px; }
+  .site-nav .icon-button { width: 30px; height: 33px; }
+  .site-nav .login-link { font-size: .75rem; }
+}
+@media (max-width: 360px) {
+  .site-nav { gap: 4px; }
+  .site-nav .nav-actions { gap: 3px; }
+  .site-nav .language-switcher { width: 56px; }
+}

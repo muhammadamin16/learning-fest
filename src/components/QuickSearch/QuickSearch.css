@@ -1,0 +1,7 @@
+.quick-search { inset: max(26px, 10vh) 0 auto; width: min(calc(100% - 24px), 520px); max-height: min(calc(100dvh - 36px), 640px); margin: 0 auto; padding: 18px; overflow: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--text); box-shadow: 0 18px 55px #0c20476e; }
+.quick-search::backdrop { background: #091a3990; }
+.quick-search-heading { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+.quick-search h2 { font-size: 1.28rem; }
+.quick-search ul { display: grid; list-style: none; padding: 0; margin: 9px 0 0; }
+.quick-search li a { display: grid; gap: 4px; padding: 9px; border-radius: 8px; overflow-wrap: anywhere; }
+.quick-search li a:hover { background: var(--tint); }

@@ -1,3 +1,4 @@
+import { useLocale } from '../../../features/locale/Locale';
 import './Contact.css';
 import { useState } from 'react';
 import { ArrowRight } from 'lucide-react';
@@ -5,6 +6,7 @@ import { readStorage, writeStorage } from '../../../lib/storage';
 
 
 function Application() {
+  const { t } = useLocale();
   const [status, setStatus] = useState('');
   function submit(event) {
     event.preventDefault();
@@ -16,15 +18,16 @@ function Application() {
     if (saved) form.reset();
   }
   return <form className="card contact-form" onSubmit={submit}>
-    <label>Ism va familiya<input name="name" maxLength="100" required autoComplete="name" /></label>
+    <label>{t('Ism va familiya')}<input name="name" maxLength="100" required autoComplete="name" /></label>
     <label>Email<input name="email" type="email" maxLength="254" required autoComplete="email" /></label>
-    <label>Xabar<textarea name="message" rows="3" maxLength="1000" required /></label>
-    <button className="button primary" type="submit">Ariza qoldirish <ArrowRight size={17} /></button>
-    <small>Ariza shu brauzerda saqlanadi.</small>
-    <p role="status" className="form-status">{status}</p>
+    <label>{t('Xabar')}<textarea name="message" rows="3" maxLength="1000" required /></label>
+    <button className="button primary" type="submit">{t('Ariza qoldirish')} <ArrowRight size={17} /></button>
+    <small>{t('Ariza shu brauzerda saqlanadi.')}</small>
+    <p role="status" className="form-status">{t(status)}</p>
   </form>;
 }
 
 export function Contact() {
-  return <section id="contact" className="section container split"><div><h2>Learning Fest’ga qo‘shiling</h2><p>O‘qituvchi sifatida ariza qoldiring yoki savolingizni yozing.</p></div><Application /></section>;
+  const { t } = useLocale();
+  return <section id="contact" className="section container split"><div><h2>{t('Learning Fest’ga qo‘shiling')}</h2><p>{t('O‘qituvchi sifatida ariza qoldiring yoki savolingizni yozing.')}</p></div><Application /></section>;
 }
