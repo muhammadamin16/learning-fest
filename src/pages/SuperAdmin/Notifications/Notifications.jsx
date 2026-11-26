@@ -1,6 +1,14 @@
 import './Notifications.css';
-import { Empty } from '../../../components/UI/UI';
+import { RecordManager } from '../../../components/RecordManager/RecordManager';
+
+const fields = [
+  ['name', 'O‘qituvchi'], ['plan', 'Tarif'], ['action', 'Amal'], ['date', 'Sana', 'date'],
+  ['status', 'Holat', ['Yangi', 'Ko‘rib chiqildi', 'Rad etildi']],
+];
 
 export function Notifications() {
-  return <section className="admin-notifications"><Empty title="Yangi bildirishnoma yo‘q">Platforma xabarlari shu yerda ko‘rinadi.</Empty></section>;
+  return <section className="admin-notifications">
+    <h2>Obuna so‘rovlari</h2>
+    <RecordManager collection="subscription-requests" fields={fields} allowAdd={false} />
+  </section>;
 }

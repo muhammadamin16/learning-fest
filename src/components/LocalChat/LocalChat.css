@@ -1,0 +1,7 @@
+.local-chat, .local-chat form, .local-chat label { display: grid; gap: 10px; }
+.local-chat { padding: clamp(13px, 3vw, 23px); }
+.local-chat h2 { font-size: 1.2rem; }
+.local-chat ul { display: grid; gap: 8px; list-style: none; margin: 0; padding: 0; }
+.local-chat li { width: min(90%, 540px); background: var(--page); border-radius: 9px; padding: 11px; overflow-wrap: anywhere; }
+.local-chat li.mine { justify-self: end; background: var(--tint); }
+.local-chat li p { white-space: pre-wrap; }

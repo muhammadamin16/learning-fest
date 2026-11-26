@@ -6,14 +6,14 @@ import { ProfileBanner } from '../../../components/ProfileBanner/ProfileBanner';
 import { StatGrid } from '../../../components/StatGrid/StatGrid';
 import { Table } from '../../../components/Table/Table';
 import { Progress } from '../../../components/UI/UI';
-import { findDemoTeacher } from '../../../data/demoTeachers';
+import { teacherProfile } from '../../../data/localAccounts';
 import { NotFound } from '../../NotFound/NotFound';
 
 const money = amount => new Intl.NumberFormat('uz-UZ').format(amount) + ' so‘m';
 
 export function TeacherStatistics() {
   const { teacherSlug } = useParams();
-  const teacher = findDemoTeacher(teacherSlug);
+  const teacher = teacherProfile(teacherSlug);
   if (!teacher) return <NotFound to="/admin/teachers" label="O‘qituvchilar ro‘yxatiga qaytish" />;
 
   return <div className="teacher-statistics">
@@ -23,7 +23,7 @@ export function TeacherStatistics() {
     </ProfileBanner>
     <StatGrid items={[
       ['O‘quvchilar', teacher.students], ['Kurslar', teacher.courses], ['Guruhlar', teacher.groups],
-      ['Davomat', Math.round(100 * teacher.attended / (teacher.attended + teacher.missed)) + '%'],
+      ['Davomat', Math.round(100 * teacher.attended / Math.max(1, teacher.attended + teacher.missed)) + '%'],
     ]} />
     <div className="statistics-columns">
       <section className="card statistics-card">

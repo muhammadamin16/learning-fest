@@ -1,12 +1,9 @@
 import './Plans.css';
-import { Table } from '../../../components/Table/Table';
+import { RecordManager } from '../../../components/RecordManager/RecordManager';
+import { initialPlans } from '../../../data/localPlans';
 
-
-const columns = ["Tarif", "Oylik narx", "O‘quvchi limiti"];
-const rows = [["Basic", "99 000 so‘m", "30"], ["Pro", "199 000 so‘m", "100"]];
+const fields = [["name", "Tarif"], ["price", "Oylik narx", "number"], ["duration", "Muddat (kun)", "number"], ["students", "O‘quvchi limiti", "number"], ["courses", "Kurs limiti", "number"], ["groups", "Guruh limiti", "number"], ["storage", "Xotira (MB)", "number"], ["sms", "SMS limiti", "number"], ["features", "Imkoniyatlar", "multiline"]];
 
 export function Plans() {
-  return <section className="admin-plans">
-    <Table columns={columns} rows={rows} />
-  </section>;
+  return <section className="superadmin-plans"><RecordManager collection="plans" fields={fields} seed={initialPlans} /></section>;
 }

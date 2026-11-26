@@ -32,7 +32,3 @@ export const demoTeachers = [
     activity: [['26 noyabr · 08:40', 'Kabinetga kirildi'], ['25 noyabr · 14:00', 'Davomat belgilandi']],
   },
 ];
-
-export function findDemoTeacher(slug) {
-  return demoTeachers.find(teacher => teacher.slug === slug);
-}

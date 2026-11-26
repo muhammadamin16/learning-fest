@@ -1,12 +1,9 @@
 import './Courses.css';
-import { Table } from '../../../components/Table/Table';
+import { RecordManager } from '../../../components/RecordManager/RecordManager';
 
-
-const columns = ["Kurs", "Daraja", "Guruh"];
-const rows = [["Ingliz tili", "A2", "A2-01"]];
+const fields = [["name", "Kurs"], ["subject", "Fan"], ["level", "Daraja"], ["price", "Narx", "number"], ["starts", "Boshlanish sanasi", "date"], ["ends", "Tugash sanasi", "date"], ["description", "Tavsif"]];
+const seed = [{"id": "course-a2", "name": "Ingliz tili A2", "subject": "Ingliz tili", "level": "A2"}];
 
 export function Courses() {
-  return <section className="teacher-courses">
-    <Table columns={columns} rows={rows} />
-  </section>;
+  return <section className="teacheradmin-courses"><RecordManager collection="courses" fields={fields} seed={seed} /></section>;
 }

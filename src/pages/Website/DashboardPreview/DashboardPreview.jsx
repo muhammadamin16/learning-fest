@@ -6,7 +6,7 @@ import { demoLessons, metrics } from '../../../data/demo';
 export function DashboardPreview() {
   const bars = [42, 58, 49, 75, 61, 89, 79];
   return <div className="preview" aria-label="O‘qituvchi kabineti namunasi">
-    <div className="preview-top"><div className="dots"><i /><i /><i /></div><span>learningfest / kabinet</span><span className="preview-online">● Demo</span></div>
+    <div className="preview-top"><div className="dots"><i /><i /><i /></div><span>learningfest / kabinet</span><span className="preview-online">Interfeys namunasi</span></div>
     <div className="preview-body">
       <div className="preview-rail" aria-hidden="true"><LayoutDashboard /><Users /><BookOpen /><CalendarDays /></div>
       <div className="preview-content">

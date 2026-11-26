@@ -4,3 +4,4 @@
 .lesson-history-periods button { border: 0; background: transparent; border-radius: 7px; padding: 7px 9px; font-size: .79rem; font-weight: 800; }
 .lesson-history-periods button[aria-pressed="true"] { background: var(--tint); color: var(--accent); }
 .lesson-history table { min-width: 625px; }
+.lesson-history-date { display: grid; gap: 5px; width: min(100%, 185px); font-size: .85rem; font-weight: 700; }

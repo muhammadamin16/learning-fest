@@ -11,8 +11,8 @@ function Application() {
     const form = event.currentTarget;
     const values = Object.fromEntries(new FormData(form));
     const prior = readStorage('learning-fest.requests', []);
-    const saved = writeStorage('learning-fest.requests', [...(Array.isArray(prior) ? prior : []), values]);
-    setStatus(saved ? 'Ariza demo kabinetida saqlandi.' : 'Arizani saqlab bo‘lmadi. Qayta urinib ko‘ring.');
+    const saved = writeStorage('learning-fest.requests', [...(Array.isArray(prior) ? prior : []), { ...values, id: crypto.randomUUID(), status: 'Yangi' }]);
+    setStatus(saved ? 'Ariza shu brauzerda saqlandi.' : 'Arizani saqlab bo‘lmadi. Qayta urinib ko‘ring.');
     if (saved) form.reset();
   }
   return <form className="card contact-form" onSubmit={submit}>
@@ -20,7 +20,7 @@ function Application() {
     <label>Email<input name="email" type="email" maxLength="254" required autoComplete="email" /></label>
     <label>Xabar<textarea name="message" rows="3" maxLength="1000" required /></label>
     <button className="button primary" type="submit">Ariza qoldirish <ArrowRight size={17} /></button>
-    <small>Demo shakli. Sinov ma’lumotlaridan foydalaning.</small>
+    <small>Ariza shu brauzerda saqlanadi.</small>
     <p role="status" className="form-status">{status}</p>
   </form>;
 }

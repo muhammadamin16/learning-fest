@@ -1,1 +1,1 @@
-.teacher-subscription table { min-width: 324px; }
+.teacher-subscription { display: grid; gap: 14px; }

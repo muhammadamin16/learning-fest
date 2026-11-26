@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { accounts } from '../../features/auth/roles';
-import { readStorage, writeStorage } from '../../lib/storage';
+import { useSession } from '../../features/auth/Session';
+import { listAccounts, saveAccount } from '../../data/localAccounts';
 import './ProfileForm.css';
 
 const labels = {
@@ -14,16 +14,10 @@ const labels = {
 };
 
 export function ProfileForm({ role, fields, onSave }) {
-  const key = 'learning-fest.profile.' + role;
+  const { session } = useSession();
   const [values, setValues] = useState(() => {
-    const saved = readStorage(key, null);
-    const defaults = { name: accounts[role].name };
-    if (typeof saved === 'string') return { name: saved };
-    if (!saved || typeof saved !== 'object') return defaults;
-    for (const field of fields) {
-      if (typeof saved[field] === 'string') defaults[field] = saved[field];
-    }
-    return defaults;
+    const account = listAccounts().find(item => item.id === session.userId);
+    return Object.fromEntries(fields.map(field => [field, account?.[field] ?? (field === 'name' ? session.name : '')]));
   });
   const [status, setStatus] = useState('');
 
@@ -34,18 +28,21 @@ export function ProfileForm({ role, fields, onSave }) {
       setStatus('Ismingizni kiriting.');
       return;
     }
-    if (writeStorage(key, details)) {
+    try {
+      const account = listAccounts().find(item => item.id === session.userId && item.role === role);
+      if (!account) throw new Error('Akkaunt topilmadi.');
+      saveAccount({ ...account, ...details });
       setValues(details);
       onSave?.(details);
       setStatus('Profil saqlandi.');
-    } else {
-      setStatus('Profilni saqlab bo‘lmadi.');
+    } catch (error) {
+      setStatus(error.message);
     }
   }
 
   return <form className="card profile-form" onSubmit={save}>
     <h2>Shaxsiy ma’lumotlar</h2>
-    <p className="profile-form-intro">O‘zgarishlar shu brauzerda saqlanadi. Demo uchun namunaviy ma’lumot kiriting.</p>
+    <p className="profile-form-intro">O‘zgarishlar shu brauzerda saqlanadi.</p>
     {fields.map(field => {
       const props = {
         value: values[field] ?? '',

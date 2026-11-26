@@ -1,12 +1,9 @@
 import './Attendance.css';
-import { Table } from '../../../components/Table/Table';
+import { RecordManager } from '../../../components/RecordManager/RecordManager';
 
-
-const columns = ["O‘quvchi", "Dars", "Holat"];
-const rows = [["Aziz Rustamov", "Present Simple", "Qatnashdi"]];
+const fields = [["name", "O‘quvchi"], ["lesson", "Dars"], ["date", "Sana", "date"], ["status", "Holat", ["Qatnashdi", "Qatnashmadi", "Kechikdi", "Sababli"]]];
+const seed = [{"id": "attendance-1", "name": "Aziz Rustamov", "lesson": "Present Simple", "status": "Qatnashdi"}];
 
 export function Attendance() {
-  return <section className="teacher-attendance">
-    <Table columns={columns} rows={rows} />
-  </section>;
+  return <section className="teacheradmin-attendance"><RecordManager collection="attendance" fields={fields} seed={seed} /></section>;
 }

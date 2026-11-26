@@ -1,3 +1,4 @@
+import { Messages } from "./Messages/Messages";
 import { NewStudent } from './NewStudent/NewStudent';
 import { Progress } from './Progress/Progress';
 import { OnlineLessons } from './OnlineLessons/OnlineLessons';
@@ -27,6 +28,7 @@ export const teacherPages = [
   { path: 'calendar', title: "Jadval", Component: Calendar },
   { path: 'sessions', title: "Qurilmalar va sessiyalar", Component: Sessions },
   { path: 'homework', title: "Uyga vazifalar", Component: Homework },
+  { path: 'messages', title: 'Xabarlar', Component: Messages },
   { path: 'attendance', title: "Davomat", Component: Attendance },
   { path: 'exams', title: "Testlar", Component: Exams },
   { path: 'finance', title: "Moliya", Component: Finance },

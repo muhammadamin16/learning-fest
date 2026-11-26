@@ -1,1 +1,2 @@
-.admin-notifications .empty p { max-width: 55ch; }
+.admin-notifications { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.admin-notifications h2 { font-size: 1.2rem; }

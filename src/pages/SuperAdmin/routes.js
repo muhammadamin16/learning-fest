@@ -1,3 +1,4 @@
+import { Sessions } from "./Sessions/Sessions";
 import { Dashboard } from './Dashboard/Dashboard';
 import { Teachers } from './Teachers/Teachers';
 import { Students } from './Students/Students';
@@ -17,5 +18,6 @@ export const adminPages = [
   { path: 'plans', title: "Tariflar", Component: Plans },
   { path: 'requests', title: "Murojaatlar", Component: Requests },
   { path: 'notifications', title: "Bildirishnomalar", Component: Notifications },
+  { path: 'sessions', title: 'Qurilmalar va sessiyalar', Component: Sessions },
   { path: 'teachers/:teacherSlug', hidden: true, title: "O‘qituvchi statistikasi", Component: TeacherStatistics },
 ];

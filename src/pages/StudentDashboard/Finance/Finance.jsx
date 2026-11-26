@@ -1,12 +1,12 @@
 import './Finance.css';
 import { Table } from '../../../components/Table/Table';
+import { useSession } from '../../../features/auth/Session';
+import { studentRecords } from '../../../data/studentRecords';
 
-
-const columns = ["Kurs", "Summa", "Holat"];
-const rows = [["Ingliz tili A2", "350 000 so‘m", "To‘langan"]];
+const seed = [{ name: 'Aziz Rustamov', amount: '350000', method: 'Naqd', status: 'To‘langan' }];
 
 export function Finance() {
-  return <section className="student-finance">
-    <Table columns={columns} rows={rows} />
-  </section>;
+  const { session } = useSession();
+  const rows = studentRecords(session, 'finance', seed).map(item => [item.date || '—', item.amount + ' so‘m', item.method || '—', item.status]);
+  return <section className="student-finance"><Table columns={['Sana', 'Summa', 'To‘lov turi', 'Holat']} rows={rows} /></section>;
 }

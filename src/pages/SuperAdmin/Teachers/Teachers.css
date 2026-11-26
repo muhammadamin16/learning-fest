@@ -1,5 +1,1 @@
-.admin-teachers table { min-width: 520px; }
-.teacher-row-link { display: inline-flex; align-items: center; gap: 9px; color: var(--text); }
-.teacher-row-link small { display: block; padding-top: 3px; }
-.teacher-row-link > svg { color: var(--accent); }
-.teacher-row-link:hover strong { color: var(--accent); text-decoration: underline; }
+.admin-teachers { min-width: 0; }

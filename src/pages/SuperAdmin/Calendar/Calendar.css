@@ -1,1 +1,2 @@
-.admin-calendar .lesson { min-height: 64px; }
+.admin-calendar { min-width: 0; }
+.admin-calendar table { min-width: 620px; }

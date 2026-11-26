@@ -1,6 +1,6 @@
 # Learning Fest
 
-React + Vite’da yozilgan onlayn ta’lim veb-sayti. Saytning bosh sahifasidan demo kabinetlarini ochish mumkin.
+React + Vite’da yozilgan ta’lim veb-sayti.
 
 ## Ishga tushirish
 
@@ -15,29 +15,30 @@ npm run dev
 
 Repo allaqachon yuklangan bo‘lsa, papka ichida `git pull origin main` ishlating.
 
-## Sayt tuzilmasi
+## Ishlash tartibi
 
-Sahifalar va vizual komponentlarning o‘z papkasi bor. Masalan, `TeacherAdmin/Courses/` ichida `Courses.jsx` va `Courses.css` yonma-yon joylashgan. Har bir panelning `routes.js` fayli menyu va yo‘nalishlarni belgilaydi.
+1. **Kirish → Mahalliy ish maydonini ochish → Super Admin** orqali boshlang.
+2. **O‘qituvchilar** bo‘limida akkaunt qo‘shing. Login va vaqtinchalik parolni saqlash natijasidan oling.
+3. O‘qituvchi login va vaqtinchalik parol bilan kiradi hamda yangi parol o‘rnatadi. **O‘quvchilar** bo‘limida u ham o‘quvchi akkauntini yaratib, kurs va guruh biriktirishi mumkin.
+4. Bir brauzerda alohida tablar orqali rollarni oching. **Qurilmalar va sessiyalar** bo‘limida shu brauzerdagi sessiyalarni ko‘ring va yakunlang.
 
-| Manzil | Papka | Bo‘lim |
-| --- | --- | --- |
-| `#/` | `src/pages/Website` | Ommaviy sayt. Header, Hero, kabinet namunasi, imkoniyatlar, o‘qituvchilar, tariflar, FAQ, aloqa va footer |
-| `#/login` | `src/pages/Login` | Demo rolini tanlash |
-| `#/admin` | `src/pages/SuperAdmin` | Platforma egasi paneli. O‘qituvchilar, o‘qituvchi statistikasi, o‘quvchilar, jadval, moliya, tariflar, bildirishnomalar va murojaatlar |
-| `#/teacher` | `src/pages/TeacherAdmin` | O‘qituvchi paneli. O‘quvchilar va qo‘shish shakli, qurilmalar, kurslar, guruhlar, darslar, progress, onlayn darslar, jadval, vazifalar, davomat, testlar, moliya va obuna |
-| `#/teacher/profile` | `src/pages/TeacherAdmin/Profile` | O‘qituvchining o‘z profil sozlamalari |
-| `#/student` | `src/pages/StudentDashboard` | O‘quvchi kabineti. Kurslar, darslar, jadval, vazifalar, to‘lovlar, natijalar va yozishmalar |
-| `#/student/profile` | `src/pages/StudentProfile` | O‘quvchining alohida profil sahifasi |
-| `#/teachers/madina-karimova` | `src/pages/TeacherPublicProfile` | Hammaga ochiq o‘qituvchi profili namunasi |
+## Frontend imkoniyatlari
 
-`src/layouts` panel qobig‘ini, `src/components` umumiy UI qismlarini, `src/data` demo ma’lumotlarini, `src/features/auth` demo sessiyasi va rollarni o‘z ichiga oladi.
+- Super Admin va Teacher Admin uchun akkauntlar, sanalar, status, bloklash, arxivlash, qurilmalar limiti, tahrirlash, tasdiqlab o‘chirish va vaqtinchalik parol berish.
+- Kurslar, guruhlar, darslar, jadval, vazifalar, davomat, test yozuvlari, progress, moliya va tariflar uchun qo‘shish, tahrirlash va o‘chirish.
+- O‘quvchi kabinetida biriktirilgan kurs, dars materiallari, guruh jadvali, to‘lovlar va progress. Matn yoki havola orqali vazifa topshirish, Teacher Admin’da baholash va izoh yozish.
+- Brauzer ichidagi o‘qituvchi–o‘quvchi yozishmalari, obuna so‘rovlari va sayt arizalarini ko‘rib chiqish.
+- Super Admin o‘qituvchi nomini bosib jadval, davomat, progress va moliya statistikalarini ko‘radi.
 
-## Demo oqimlari
+## Tuzilma
 
-- Landing sahifasidagi ariza Super Admin → Murojaatlar bo‘limida ko‘rinadi.
-- Teacher Admin → O‘quvchilar bo‘limida demo o‘quvchi qo‘shish mumkin.
-- Student Profile va Teacher Admin profil sozlamalaridagi o‘zgarishlar shu brauzerda saqlanadi.
-- Telefon va emailni tasdiqlash, haqiqiy login va ruxsatlar, server ma’lumotlari, chat, Zoom va to‘lov integratsiyalari backend talab qiladi. Modul sahifalarida demo ma’lumotlari yoki bo‘sh holatlar mavjud.
+`src/pages` ichida `Website`, `SuperAdmin`, `TeacherAdmin`, `StudentDashboard`, `StudentProfile`, `TeacherPublicProfile` va `Login` bor. Sahifa JSX va CSS fayllari o‘z papkasida yonma-yon turadi. `src/data` akkaunt, yozuv va sessiyalar uchun mahalliy saqlash qatlamini o‘z ichiga oladi.
+
+## Backend ulanishidan oldin
+
+Akkaunt, sessiya va yozuvlar shu brauzerda saqlanadi. Vaqtinchalik parol bir marta ko‘rsatiladi, saqlashda parolning ochiq matni o‘rniga Web Crypto orqali hosil qilingan xesh ishlatiladi. Parol amallari uchun localhost yoki HTTPS kerak. Mahalliy rol tanlash va brauzer xotirasi ishlab chiqarish muhiti uchun autentifikatsiya yoki ruxsat nazorati bo‘lib xizmat qilmaydi.
+
+Turli qurilmalarda ishlash, haqiqiy avtorizatsiya, fayl yuklash, imtihonni avtomatik tekshirish, to‘lovlar va tashqi bildirishnomalar serverga ulanish bosqichida bajariladi.
 
 ## Tekshiruv
 
@@ -46,5 +47,3 @@ npm test
 npm run build
 npm run preview
 ```
-
-Super Admin → O‘qituvchilar bo‘limida o‘qituvchi nomini bosib uning jadvali, davomati, vazifalari, progressi, moliyasi va akkaunt faolligini ko‘rish mumkin. Ommaviy profil statistikaga qaytish havolasini faqat Super Admin demo rolida ko‘rsatadi. Statistikalar namunaviy ma’lumotlar bilan ishlaydi.

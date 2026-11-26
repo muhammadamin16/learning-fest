@@ -3,14 +3,14 @@ import { ArrowUpRight, BookOpen, GraduationCap } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { ProfileBanner } from '../../components/ProfileBanner/ProfileBanner';
 import { Brand, ThemeButton } from '../../components/UI/UI';
-import { findDemoTeacher } from '../../data/demoTeachers';
+import { teacherProfile } from '../../data/localAccounts';
 import { useSession } from '../../features/auth/Session';
 import { NotFound } from '../NotFound/NotFound';
 
 export function TeacherPublicProfile() {
   const { teacherSlug } = useParams();
   const { role } = useSession();
-  const teacher = findDemoTeacher(teacherSlug);
+  const teacher = teacherProfile(teacherSlug);
   if (!teacher) return <NotFound />;
 
   return <main className="teacher-public-page">
@@ -26,8 +26,7 @@ export function TeacherPublicProfile() {
           <div><dt><span className="feature-icon"><GraduationCap size={21} /></span>Ish tajribasi</dt><dd>{teacher.experience}</dd></div>
           <div><dt><span className="feature-icon"><BookOpen size={21} /></span>Faol kurslar</dt><dd>{teacher.courses}</dd></div>
         </dl>
-        <p><small>Learning Fest’dagi demo profil</small></p>
-        {!role && <Link className="button primary" to="/login">Demo kabinetni ochish</Link>}
+        {!role && <Link className="button primary" to="/login">Kabinetga kirish</Link>}
       </article>
     </div>
   </main>;

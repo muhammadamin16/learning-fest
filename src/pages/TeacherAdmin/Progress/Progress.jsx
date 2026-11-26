@@ -1,11 +1,9 @@
-import { Progress as ProgressBar } from '../../../components/UI/UI';
 import './Progress.css';
+import { RecordManager } from '../../../components/RecordManager/RecordManager';
+
+const fields = [["name", "O‘quvchi"], ["course", "Kurs"], ["completed", "Tugatilgan darslar", "number"], ["total", "Jami darslar", "number"], ["topic", "Oxirgi mavzu"]];
+const seed = [{"id": "progress-1", "name": "Aziz Rustamov", "course": "Ingliz tili A2", "completed": "13", "total": "20", "topic": "Present Simple"}];
 
 export function Progress() {
-  return <article className="card learning-progress">
-    <h2>Aziz Rustamov</h2>
-    <p>Ingliz tili A2 · 20 ta darsdan 13 tasi tugatilgan</p>
-    <ProgressBar value={65} label="Aziz Rustamov progressi" />
-    <small>Oxirgi mavzu: Present Simple</small>
-  </article>;
+  return <section className="teacheradmin-progress"><RecordManager collection="progress" fields={fields} seed={seed} /></section>;
 }

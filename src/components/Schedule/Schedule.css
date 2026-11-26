@@ -1,7 +1,0 @@
-
-.schedule { padding: clamp(12px, 3vw, 22px); }
-.schedule h2 { font-size: 1.2rem; margin-bottom: 12px; }
-.lesson { display: flex; align-items: center; gap: 10px; padding-block: 10px; border-bottom: 1px solid var(--line); }
-.lesson:last-child { border-bottom: 0; }
-.lesson small { display: block; padding-top: 4px; }
-.lesson > span:last-child { margin-left: auto; color: var(--muted); font-size: .82rem; text-align: right; }

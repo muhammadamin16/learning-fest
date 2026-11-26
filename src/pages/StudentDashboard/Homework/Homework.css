@@ -1,1 +1,3 @@
-.student-homework table { min-width: 324px; }
+.student-homework, .homework-task, .homework-task form, .homework-task label { display: grid; gap: 10px; }
+.homework-task { padding: 18px; }
+.homework-task h2 { font-size: 1.2rem; }

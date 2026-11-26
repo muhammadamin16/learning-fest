@@ -1,0 +1,3 @@
+@import '../../styles/RecordEditor.css';
+.record-manager { display: grid; grid-template-columns: minmax(0, 1fr); gap: 15px; }
+.record-manager table { min-width: 565px; }

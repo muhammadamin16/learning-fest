@@ -1,18 +1,17 @@
 import { useState } from 'react';
+import { SessionManager } from "../../components/SessionManager/SessionManager";
 import { CircleHelp, Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ProfileBanner } from '../../components/ProfileBanner/ProfileBanner';
 import { ProfileForm } from '../../components/ProfileForm/ProfileForm';
-import { accounts } from '../../features/auth/roles';
-import { readStorage } from '../../lib/storage';
+import { PasswordSettings } from "../../components/PasswordSettings/PasswordSettings";
+import { useSession } from '../../features/auth/Session';
+import { listAccounts } from '../../data/localAccounts';
 import './StudentProfile.css';
 
 export function StudentProfile() {
-  const [name, setName] = useState(() => {
-    const saved = readStorage('learning-fest.profile.student', null);
-    if (typeof saved === 'string' && saved.trim()) return saved;
-    return typeof saved?.name === 'string' && saved.name.trim() ? saved.name : accounts.student.name;
-  });
+  const { session } = useSession();
+  const [name, setName] = useState(() => listAccounts().find(item => item.id === session.userId)?.name ?? session.name);
 
   return <section className="student-profile">
     <ProfileBanner initials={name.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join('')} name={name} label="O‘quvchi profili" detail="Shaxsiy ma’lumotlar va yordam" />
@@ -25,5 +24,7 @@ export function StudentProfile() {
         <Link className="button secondary" to="/contact"><Mail size={16} /> Aloqa</Link>
       </aside>
     </div>
+    <PasswordSettings />
+    <SessionManager />
   </section>;
 }

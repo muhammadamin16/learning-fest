@@ -1,15 +1,24 @@
 import './Dashboard.css';
 import { Link } from 'react-router-dom';
 import { StatGrid } from '../../../components/StatGrid/StatGrid';
-import { Schedule } from '../../../components/Schedule/Schedule';
-import { metrics } from '../../../data/demo';
 import { Progress } from '../../../components/UI/UI';
+import { useSession } from '../../../features/auth/Session';
+import { studentAccount, studentRecords } from '../../../data/studentRecords';
 
 export function Dashboard() {
+  const { session } = useSession();
+  const student = studentAccount(session);
+  const progress = studentRecords(session, 'progress', [{ name: 'Aziz Rustamov', completed: '13', total: '20' }])[0];
+  const percentage = progress?.total > 0 ? Math.min(100, Math.round(100 * progress.completed / progress.total)) : 0;
   return <div className="student-overview">
-    <StatGrid items={metrics.student} />
-    <div className="student-overview-actions"><Link className="button primary" to="lessons">Kursni davom ettirish</Link><Link className="button secondary" to="/teachers/madina-karimova">O‘qituvchi profili</Link></div>
-    <div className="card schedule"><h2>Ingliz tili A2</h2><Progress value={65} label="Kurs progressi" /></div>
-    <Schedule />
+    <StatGrid items={[
+      ['Kurslarim', student?.course ? 1 : 0], ['Dars jadvali', studentRecords(session, 'schedule').length],
+      ['Vazifalar', studentRecords(session, 'homework').length], ['Kurs progressi', percentage + '%'],
+    ]} />
+    <div className="student-overview-actions">
+      <Link className="button primary" to="lessons">Kursni davom ettirish</Link>
+      {student?.owner && <Link className="button secondary" to={'/teachers/' + student.owner}>O‘qituvchi profili</Link>}
+    </div>
+    {student?.course && <div className="card schedule"><h2>{student.course}</h2><Progress value={percentage} label="Kurs progressi" /></div>}
   </div>;
 }

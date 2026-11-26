@@ -2,7 +2,7 @@ import './PanelLayout.css';
 import { useState } from 'react';
 import { Link, NavLink, Outlet, matchRoutes, useLocation } from 'react-router-dom';
 import { Bell, BookOpen, CalendarDays, ChartNoAxesCombined, ClipboardList, CreditCard, GraduationCap, LayoutDashboard, Menu, MessageSquare, Monitor, UserRound, Users, X } from 'lucide-react';
-import { Badge, Brand, ThemeButton } from '../../components/UI/UI';
+import { Brand, ThemeButton } from '../../components/UI/UI';
 import { accounts } from '../../features/auth/roles';
 import { useSession } from '../../features/auth/Session';
 
@@ -18,9 +18,10 @@ const mobileLinks = [['', 'Bosh sahifa'], ['courses', 'Kurslar'], ['calendar', '
 
 export function PanelLayout({ role, pages }) {
   const { pathname } = useLocation();
-  const { setDemoRole } = useSession();
+  const { signOut, session } = useSession();
   const [menuOpen, setMenuOpen] = useState(false);
-  const { name, label, home } = accounts[role];
+  const { label, home } = accounts[role];
+  const name = session.name;
   const matches = matchRoutes(pages, pathname, home);
   const current = matches?.at(-1)?.route;
   const initials = name.split(' ').map(part => part[0]).slice(0, 2).join('');
@@ -46,13 +47,13 @@ export function PanelLayout({ role, pages }) {
           <details className="account-menu"><summary className="icon-button" aria-label="Bildirishnomalar"><Bell size={18} /></summary><div>{role === 'admin' ? <Link to="/admin/notifications">Bildirishnomalarni ko‘rish</Link> : 'Yangi bildirishnoma yo‘q.'}</div></details>
           <details className="account-menu">
             <summary className="avatar" aria-label="Profil menyusi">{initials}</summary>
-            <div><strong>{name}</strong>{role !== 'admin' && <Link to={home + '/profile'}>Profil sozlamalari</Link>}<Link to="/login" onClick={() => setDemoRole(null)}>Chiqish</Link></div>
+            <div><strong>{name}</strong>{role !== 'admin' && <Link to={home + '/profile'}>Profil sozlamalari</Link>}<Link to="/login" onClick={signOut}>Chiqish</Link></div>
           </details>
         </div>
       </header>
       <main className="workspace-content">
         {current?.title && <header className={'workspace-title' + (current.index ? ' workspace-welcome' : '')}>
-          <div><h1>{current.title}</h1>{current.index && <p>Xush kelibsiz, {name}!</p>}</div><Badge>Frontend demo</Badge>
+          <div><h1>{current.title}</h1>{current.index && <p>Xush kelibsiz, {name}!</p>}</div>
         </header>}
         <Outlet />
       </main>

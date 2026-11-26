@@ -7,3 +7,7 @@
 .role-choice { padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--page); display: flex; gap: 10px; align-items: center; text-align: left; }
 .role-choice:hover { border-color: var(--accent); }
 .role-choice > svg { margin-left: auto; color: var(--accent); }
+.login-fields { display: grid; gap: 13px; margin-block: 20px; }
+.login-fields label { display: grid; gap: 5px; font-weight: 700; }
+.local-access { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
+.local-access p { margin-top: 10px; }

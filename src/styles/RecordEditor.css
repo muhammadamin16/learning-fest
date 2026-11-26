@@ -1,0 +1,11 @@
+.account-editor { display: grid; gap: 13px; padding: clamp(14px, 3vw, 23px); }
+.account-editor h2 { font-size: 1.25rem; }
+.account-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+.account-fields label { display: grid; gap: 6px; min-width: 0; font-size: .9rem; font-weight: 700; }
+.account-fields select { width: 100%; min-height: 42px; font: inherit; color: var(--text); background: var(--page); border: 1px solid var(--line); border-radius: 8px; padding: 6px; }
+.account-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.account-name { font-weight: 800; }
+.account-editor code { overflow-wrap: anywhere; font-weight: 800; }
+.account-alert { color: #b91c1c; font-weight: 700; }
+.danger { background: #b91c1c; color: #fff; }
+@media (max-width: 560px) { .account-fields { grid-template-columns: minmax(0, 1fr); } }

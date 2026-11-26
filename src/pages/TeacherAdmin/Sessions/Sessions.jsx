@@ -1,6 +1,6 @@
 import './Sessions.css';
-import { Empty } from '../../../components/UI/UI';
+import { SessionManager } from '../../../components/SessionManager/SessionManager';
 
 export function Sessions() {
-  return <section className="teacher-sessions"><Empty title="Qurilmalar va sessiyalar">Faol qurilmalar server sessiyalari ulanganda shu yerda ko‘rinadi.</Empty></section>;
+  return <div className="teacher-sessions"><SessionManager scope="teacher" /></div>;
 }

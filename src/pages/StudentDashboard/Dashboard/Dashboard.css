@@ -1,2 +1,4 @@
 .student-overview { display: grid; gap: 16px; }
 .student-overview-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.student-overview .schedule { display: grid; gap: 10px; padding: 18px; }
+.student-overview .schedule h2 { font-size: 1.2rem; }
