@@ -46,3 +46,5 @@ npm test
 npm run build
 npm run preview
 ```
+
+Super Admin → O‘qituvchilar bo‘limida o‘qituvchi nomini bosib uning jadvali, davomati, vazifalari, progressi, moliyasi va akkaunt faolligini ko‘rish mumkin. Ommaviy profil statistikaga qaytish havolasini faqat Super Admin demo rolida ko‘rsatadi. Statistikalar namunaviy ma’lumotlar bilan ishlaydi.

@@ -1,0 +1,6 @@
+.lesson-history-header { display: flex; align-items: start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.lesson-history-header small { display: block; margin-top: 5px; }
+.lesson-history-periods { display: flex; gap: 4px; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.lesson-history-periods button { border: 0; background: transparent; border-radius: 7px; padding: 7px 9px; font-size: .79rem; font-weight: 800; }
+.lesson-history-periods button[aria-pressed="true"] { background: var(--tint); color: var(--accent); }
+.lesson-history table { min-width: 625px; }

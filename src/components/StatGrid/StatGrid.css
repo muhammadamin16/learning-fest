@@ -1,5 +1,7 @@
-
-.stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-.stat { display: grid; gap: 7px; padding: clamp(13px, 3vw, 22px); color: var(--muted); font-size: .9rem; }
-.stat strong { color: var(--text); font-size: 1.7rem; }
+.stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.stat { display: grid; align-content: start; gap: 8px; padding: clamp(13px, 2.3vw, 22px); color: var(--muted); font-size: .85rem; font-weight: 700; box-shadow: 0 6px 18px #1526500b; min-width: 0; }
+.stat strong { color: var(--text); font-size: clamp(1.2rem, 2.4vw, 1.9rem); line-height: 1.2; letter-spacing: -.045em; overflow-wrap: anywhere; }
+.stat::before { content: ''; width: 24px; height: 4px; border-radius: 5px; background: var(--blue); }
+.stat:nth-child(2n)::before { background: #14a99a; }
+.stat:nth-child(3n)::before { background: #7c62de; }
 @media (max-width: 1050px) { .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

@@ -1,3 +1,8 @@
-.profile-form { display: grid; gap: 12px; padding: 22px; width: min(100%, 540px); }
-.profile-form label { display: grid; gap: 6px; font-size: .9rem; font-weight: 700; }
+.profile-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 15px; min-width: 0; padding: clamp(17px, 3vw, 27px); box-shadow: 0 8px 24px #18284b0b; }
+.profile-form h2 { font-size: 1.25rem; }
+.profile-form h2, .profile-form-intro, .profile-form-bio, .profile-form [role="status"] { grid-column: 1 / -1; }
+.profile-form-intro { font-size: .9rem; }
+.profile-form label { display: grid; gap: 7px; font-size: .88rem; font-weight: 800; }
+.profile-form :is(input, textarea) { min-height: 44px; }
 .profile-form [role="status"] { color: var(--accent); }
+@media (max-width: 530px) { .profile-form { grid-template-columns: minmax(0, 1fr); } }

@@ -1,1 +1,5 @@
-.teacher-profile { display: grid; justify-items: start; gap: 14px; }
+.teacher-profile { display: grid; gap: 18px; }
+.teacher-profile-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(220px, 1fr); align-items: start; gap: 18px; }
+.teacher-profile-public { display: grid; gap: 11px; padding: 20px; }
+.teacher-profile-public h2 { font-size: 1.15rem; }
+@media (max-width: 680px) { .teacher-profile-grid { grid-template-columns: minmax(0, 1fr); } }

@@ -17,5 +17,5 @@ export const adminPages = [
   { path: 'plans', title: "Tariflar", Component: Plans },
   { path: 'requests', title: "Murojaatlar", Component: Requests },
   { path: 'notifications', title: "Bildirishnomalar", Component: Notifications },
-  { path: 'teachers/madina-karimova', hidden: true, title: "O‘qituvchi statistikasi", Component: TeacherStatistics },
+  { path: 'teachers/:teacherSlug', hidden: true, title: "O‘qituvchi statistikasi", Component: TeacherStatistics },
 ];

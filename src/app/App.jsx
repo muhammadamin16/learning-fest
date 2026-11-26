@@ -23,7 +23,7 @@ const routes = [
   { path: '/', element: <Website /> },
   { path: '/contact', element: <Website initialSection="contact" /> },
   { path: '/login', element: <Login /> },
-  { path: '/teachers/madina-karimova', element: <TeacherPublicProfile /> },
+  { path: '/teachers/:teacherSlug', element: <TeacherPublicProfile /> },
   ...Object.entries(panels).map(([role, pages]) => ({
     path: accounts[role].home,
     element: <RequireRole required={role} />,

@@ -1,14 +1,65 @@
 import './TeacherStatistics.css';
-import { Link } from 'react-router-dom';
+import { LessonHistory } from './LessonHistory/LessonHistory';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { Link, useParams } from 'react-router-dom';
+import { ProfileBanner } from '../../../components/ProfileBanner/ProfileBanner';
 import { StatGrid } from '../../../components/StatGrid/StatGrid';
-import { Schedule } from '../../../components/Schedule/Schedule';
-import { metrics } from '../../../data/demo';
+import { Table } from '../../../components/Table/Table';
+import { Progress } from '../../../components/UI/UI';
+import { findDemoTeacher } from '../../../data/demoTeachers';
+import { NotFound } from '../../NotFound/NotFound';
+
+const money = amount => new Intl.NumberFormat('uz-UZ').format(amount) + ' so‘m';
 
 export function TeacherStatistics() {
-  return <section className="teacher-statistics">
-    <h2>Madina Karimova</h2><p>Ingliz tili · Demo o‘qituvchi</p>
-    <StatGrid items={metrics.teacher} />
-    <Schedule />
-    <Link className="button secondary" to="/admin/teachers">O‘qituvchilar ro‘yxatiga qaytish</Link>
-  </section>;
+  const { teacherSlug } = useParams();
+  const teacher = findDemoTeacher(teacherSlug);
+  if (!teacher) return <NotFound to="/admin/teachers" label="O‘qituvchilar ro‘yxatiga qaytish" />;
+
+  return <div className="teacher-statistics">
+    <Link className="statistics-back" to="/admin/teachers"><ArrowLeft size={16} /> O‘qituvchilar ro‘yxatiga qaytish</Link>
+    <ProfileBanner initials={teacher.initials} name={teacher.name} label="Super Admin · O‘qituvchi profili" detail={teacher.subject + ' · ' + teacher.experience + ' tajriba · ' + teacher.plan}>
+      <Link className="button secondary" to={'/teachers/' + teacher.slug}>Ommaviy profil <ArrowUpRight size={16} /></Link>
+    </ProfileBanner>
+    <StatGrid items={[
+      ['O‘quvchilar', teacher.students], ['Kurslar', teacher.courses], ['Guruhlar', teacher.groups],
+      ['Davomat', Math.round(100 * teacher.attended / (teacher.attended + teacher.missed)) + '%'],
+    ]} />
+    <div className="statistics-columns">
+      <section className="card statistics-card">
+        <h2>Davomat va vazifalar</h2>
+        <dl className="statistics-facts">
+          <div><dt>Darsga qatnashgan</dt><dd>{teacher.attended}</dd></div>
+          <div><dt>Darsga qatnashmagan</dt><dd>{teacher.missed}</dd></div>
+          <div><dt>Vazifani topshirgan</dt><dd>{teacher.submitted}</dd></div>
+          <div><dt>Vazifani topshirmagan</dt><dd>{teacher.pending}</dd></div>
+        </dl>
+      </section>
+      <section className="card statistics-card">
+        <h2>O‘quvchilar progressi</h2>
+        <ul className="student-progress-list">{teacher.progress.map(([name, course, percent]) => <li key={name}>
+          <div><strong>{name}</strong><span>{percent}%</span></div><small>{course}</small><Progress value={percent} label={name + ' progressi'} />
+        </li>)}</ul>
+      </section>
+    </div>
+    <LessonHistory lessons={teacher.lessons} />
+    <section className="statistics-section">
+      <h2>Moliya va obuna</h2>
+      <StatGrid items={[
+        ['Jami kurs daromadi', money(teacher.totalIncome)], ['Oylik kurs daromadi', money(teacher.monthlyIncome)],
+        ['O‘quvchilar qarzi', money(teacher.courseDebt)], ['To‘langan obuna', money(teacher.subscriptionPaid)],
+        ['Platforma oldidagi qarz', money(teacher.subscriptionDebt)],
+      ]} />
+    </section>
+    <div className="statistics-columns">
+      <section className="statistics-section">
+        <h2>To‘lovlar tarixi</h2>
+        <Table searchable={false} columns={['Sana', 'To‘lov', 'Summa', 'Holat']} rows={teacher.transactions.map(([date, title, amount, status]) => [date, title, money(amount), status])} />
+      </section>
+      <section className="statistics-section">
+        <h2>Akkaunt faolligi</h2>
+        <ol className="card statistics-activity">{teacher.activity.map(([time, title]) => <li key={time}><strong>{title}</strong><small>{time}</small></li>)}</ol>
+      </section>
+    </div>
+  </div>;
 }

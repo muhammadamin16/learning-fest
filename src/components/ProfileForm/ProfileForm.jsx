@@ -13,7 +13,7 @@ const labels = {
   bio: 'O‘zim haqimda',
 };
 
-export function ProfileForm({ role, fields }) {
+export function ProfileForm({ role, fields, onSave }) {
   const key = 'learning-fest.profile.' + role;
   const [values, setValues] = useState(() => {
     const saved = readStorage(key, null);
@@ -36,6 +36,7 @@ export function ProfileForm({ role, fields }) {
     }
     if (writeStorage(key, details)) {
       setValues(details);
+      onSave?.(details);
       setStatus('Profil saqlandi.');
     } else {
       setStatus('Profilni saqlab bo‘lmadi.');
@@ -43,7 +44,8 @@ export function ProfileForm({ role, fields }) {
   }
 
   return <form className="card profile-form" onSubmit={save}>
-    <p>O‘zgarishlar shu brauzerda saqlanadi. Demo uchun namunaviy ma’lumot kiriting.</p>
+    <h2>Shaxsiy ma’lumotlar</h2>
+    <p className="profile-form-intro">O‘zgarishlar shu brauzerda saqlanadi. Demo uchun namunaviy ma’lumot kiriting.</p>
     {fields.map(field => {
       const props = {
         value: values[field] ?? '',
@@ -53,7 +55,7 @@ export function ProfileForm({ role, fields }) {
         },
       };
       const type = { email: 'email', phone: 'tel', birthday: 'date' }[field] ?? 'text';
-      return <label key={field}>{labels[field]}
+      return <label key={field} className={field === 'bio' ? 'profile-form-bio' : undefined}>{labels[field]}
         {field === 'bio'
           ? <textarea {...props} rows={3} maxLength={600} />
           : <input {...props} type={type} maxLength={100} required={field === 'name'} />}

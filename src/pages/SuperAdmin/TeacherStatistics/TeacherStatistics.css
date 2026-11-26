@@ -1,2 +1,19 @@
-.teacher-statistics { display: grid; gap: 14px; }
-.teacher-statistics h2 { font-size: 1.5rem; }
+.teacher-statistics { display: grid; grid-template-columns: minmax(0, 1fr); gap: 19px; }
+.statistics-back { display: flex; align-items: center; gap: 7px; width: fit-content; font-size: .85rem; font-weight: 800; }
+.statistics-back:hover { text-decoration: underline; }
+.statistics-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.statistics-card { padding: clamp(16px, 3vw, 23px); }
+.statistics-section { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; min-width: 0; gap: 10px; }
+.statistics-section h2, .statistics-card > h2 { font-size: 1.15rem; letter-spacing: -.025em; }
+.statistics-section table { min-width: 420px; }
+.statistics-facts { display: grid; gap: 10px; margin: 14px 0 0; }
+.statistics-facts div, .student-progress-list li > div { display: flex; justify-content: space-between; gap: 8px; }
+.statistics-facts div { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.statistics-facts dt { color: var(--muted); }
+.statistics-facts dd { margin: 0; font-weight: 800; }
+.student-progress-list, .statistics-activity { display: grid; gap: 11px; padding: 0; list-style: none; margin: 14px 0 0; }
+.student-progress-list li > div { font-size: .88rem; }
+.student-progress-list li span { color: var(--accent); font-weight: 800; }
+.statistics-activity { padding: 16px 20px; margin: 0; }
+.statistics-activity li { display: grid; gap: 4px; padding-left: 12px; border-left: 2px solid var(--blue); }
+@media (max-width: 710px) { .statistics-columns { grid-template-columns: minmax(0, 1fr); } }

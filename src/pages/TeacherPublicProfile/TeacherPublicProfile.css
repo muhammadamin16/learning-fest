@@ -1,4 +1,10 @@
-
-.teacher-public-page { min-height: 100vh; padding: 24px; background: var(--hero); }
+.teacher-public-page { min-height: 100dvh; padding: 24px clamp(17px, 4vw, 40px) 48px; background: radial-gradient(ellipse at 50% 0%, var(--hero), var(--page) 72%); }
 .teacher-public-header { max-width: 1050px; display: flex; justify-content: space-between; margin: auto; }
-.teacher-public-card { width: min(100%, 540px); margin: 72px auto; padding: clamp(20px, 5vw, 38px); display: grid; gap: 14px; }
+.teacher-public-body { width: min(100%, 760px); margin: clamp(28px, 7vw, 64px) auto 0; display: grid; gap: 18px; }
+.teacher-public-card { padding: clamp(17px, 4vw, 29px); display: grid; gap: 12px; box-shadow: 0 10px 26px #18284b10; }
+.teacher-public-card h2 { font-size: 1.3rem; }
+.teacher-public-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; margin: 4px 0 0; }
+.teacher-public-facts div { display: grid; gap: 5px; padding: 11px; border: 1px solid var(--line); border-radius: 11px; }
+.teacher-public-facts dt { display: flex; align-items: center; gap: 7px; font-size: .78rem; color: var(--muted); }
+.teacher-public-facts dd { margin: 0; font-weight: 800; }
+@media (max-width: 390px) { .teacher-public-facts { grid-template-columns: minmax(0, 1fr); } }
