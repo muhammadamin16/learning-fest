@@ -33,7 +33,7 @@ Repo allaqachon yuklangan bo‘lsa, papka ichida `git pull origin main` ishlatin
 - Imtihonlarda savol va variantlar, vaqt va urinish limiti bor. Variantli savollar mahalliy hisoblanadi. Matnli va amaliy javoblarni o‘qituvchi tekshiradi.
 - Oylik kalendar fan va guruh bo‘yicha filtrlanadi. O‘quvchi biriktirilgan darsning havolasidan uchrashuvni ochadi.
 - Moliya hisobotlari XLSX formatida yuklab olinadi. PDF uchun **PDF / Chop etish** oynasida brauzerdagi PDF saqlash variantidan foydalaning. To‘lov yozuvlari fiskal tizimga ulanmagan.
-- Profil rasmi va bildirishnoma sozlamalari mahalliy saqlanadi. Til tanlovida o‘zbekcha, ruscha va inglizcha variantlar mavjud. Menyu, ommaviy sahifa va asosiy yangi oqimlar tarjima qilingan. Eski modullardagi ayrim maydonlar va foydalanuvchi kiritgan ma’lumotlar asl tilda ko‘rinadi.
+- Profil rasmi va bildirishnoma sozlamalari mahalliy saqlanadi. Sayt yangi brauzerda inglizcha ochiladi. Yuqoridagi til menyusidan o‘zbekcha yoki ruscha tanlash mumkin. Tanlov brauzerda saqlanadi. Menyu, ommaviy sahifa va asosiy yangi oqimlar tarjima qilingan. Asosiy formalar va xato xabarlari ham tarjima qilingan. Foydalanuvchi kiritgan ma’lumotlar asl tilda ko‘rinadi.
 - Panel sarlavhasidagi qidiruv tugmasi orqali bo‘limlar va joriy rolga tegishli yozuvlarni topish mumkin.
 
 ## Tuzilma

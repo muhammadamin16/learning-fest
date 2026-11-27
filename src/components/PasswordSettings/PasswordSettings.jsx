@@ -46,6 +46,6 @@ export function PasswordSettings() {
       <label>{t('Yangi parolni takrorlang')}<input type="password" name="repeat" required autoComplete="new-password" minLength={10} maxLength={128} /></label>
       <button className="button primary" disabled={pending}>{t('Parolni saqlash')}</button>
     </form>
-    {status && <p role="status">{status}</p>}
+    {status && <p role="status">{t(status)}</p>}
   </details>;
 }

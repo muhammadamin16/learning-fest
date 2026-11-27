@@ -27,7 +27,7 @@ export function Profile() {
       <aside className="card teacher-profile-public">
         <span className="feature-icon"><Eye size={20} /></span>
         <h2>{t('Ommaviy profil')}</h2>
-        <p>O‘quvchilar ko‘radigan profilni oching.</p>
+        <p>{t('O‘quvchilar ko‘radigan profilni oching.')}</p>
         <Link className="button secondary" to={publicPath}>{t('Ommaviy profilni ko‘rish')} <ArrowUpRight size={16} /></Link>
       </aside>
     </div>

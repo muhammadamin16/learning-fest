@@ -25,7 +25,7 @@ export function StudentProfile() {
       <aside className="card student-profile-support">
         <span className="feature-icon"><CircleHelp size={21} /></span>
         <h2>{t('Yordam')}</h2>
-        <p>Learning Fest bo‘yicha savolingiz bo‘lsa, aloqa formasini oching.</p>
+        <p>{t('Learning Fest bo‘yicha savolingiz bo‘lsa, aloqa formasini oching.')}</p>
         <Link className="button secondary" to="/contact"><Mail size={16} /> Aloqa</Link>
       </aside>
     </div>

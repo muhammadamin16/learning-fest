@@ -63,7 +63,7 @@ export function Login() {
         <label>{t(change ? 'Yangi parol' : 'Parol')}<input name="password" type="password" minLength={change ? 10 : undefined} maxLength={128} required autoComplete={change ? 'new-password' : 'current-password'} /></label>
         <button className="button primary" disabled={pending}>{t(change ? 'Parolni saqlash' : 'Kirish')}</button>
       </form>
-      {error && <p role="alert">{error}</p>}
+      {error && <p role="alert">{t(error)}</p>}
       {!change && <details className="local-access"><summary>{t('Mahalliy ish maydonini ochish')}</summary>
         <p>{t('Faqat joriy brauzerdagi ma’lumotlar bilan ishlaydi.')}</p>
         <div className="stack">

@@ -41,6 +41,6 @@ export function LocalChat({ studentId, teacherId }) {
       <strong>{item.name}</strong><p>{item.body}</p><small>{new Date(item.at).toLocaleString('uz-UZ')}</small>
     </li>)}</ul> : <p>{t('Hozircha xabar yo‘q.')}</p>}
     <form onSubmit={send}><label>{t('Xabar')}<textarea name="body" rows={3} maxLength={2000} required /></label><button className="button primary">{t('Yuborish')}</button></form>
-    {error && <p role="alert">{error}</p>}
+    {error && <p role="alert">{t(error)}</p>}
   </section>;
 }

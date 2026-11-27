@@ -36,7 +36,7 @@ export function LessonHistory({ lessons }) {
     <div className="lesson-history-header">
       <div><h2>{t('Dars jadvali')}</h2><small>{dayFormat.format(new Date(start))}{end !== start && ' – ' + dayFormat.format(new Date(end))}</small></div>
       <div className="lesson-history-periods" role="group" aria-label={t('Jadval davri')}>
-        {periodNames.map(([id, label]) => <button key={id} type="button" aria-pressed={period === id} onClick={() => setPeriod(id)}>{label}</button>)}
+        {periodNames.map(([id, label]) => <button key={id} type="button" aria-pressed={period === id} onClick={() => setPeriod(id)}>{t(label)}</button>)}
       </div>
     </div>
     <label className="lesson-history-date">{t('Sana')}<input type="date" value={date} onChange={event => setChosenDate(event.target.value || null)} /></label>

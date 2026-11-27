@@ -35,7 +35,7 @@ export function Finance() {
     {receipt && <article className="card payment-receipt" aria-label={t('To‘lov yozuvi')}>
       <h2>{t('To‘lov yozuvi')}</h2><p>{account?.name || session.name} · {account?.course || 'Kurs'}</p>
       <p>{receipt.date || 'Sana ko‘rsatilmagan'} · {money(paymentReceived(receipt))} · {receipt.method || '—'}</p>
-      <small>Bu kurs to‘lovining mahalliy yozuvi. Fiskal chek fiskal tizimdan olinadi.</small>
+      <small>{t('Bu kurs to‘lovining mahalliy yozuvi. Fiskal chek fiskal tizimdan olinadi.')}</small>
       <ReportActions title="Learning Fest — To‘lov yozuvi" filename="learning-fest-chek" columns={['O‘quvchi', 'Kurs', ...columns]}
         rows={[[account?.name || session.name, account?.course || '—', receipt.date || '—', paymentReceived(receipt), receipt.method || '—', receipt.status]]} />
       <button type="button" className="button secondary" onClick={() => setReceipt(null)}>{t('Yopish')}</button>

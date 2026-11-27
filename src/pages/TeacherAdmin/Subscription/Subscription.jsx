@@ -40,7 +40,7 @@ export function Subscription() {
         <label>{t('Amal')}<select name="action"><option value="Tarifni almashtirish">{t('Tarifni almashtirish')}</option><option value="Obunani uzaytirish">{t('Obunani uzaytirish')}</option></select></label>
       </div>
       <button className="button primary">{t('So‘rov yuborish')}</button>
-      {status && <p role="status">{status}</p>}
+      {status && <p role="status">{t(status)}</p>}
     </form>
   </section>;
 }

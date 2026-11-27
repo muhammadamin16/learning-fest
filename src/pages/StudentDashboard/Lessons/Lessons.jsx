@@ -62,7 +62,7 @@ export function Lessons() {
       {webUrl(lesson.video) && <video key={lesson.video} controls playsInline preload="metadata" src={lesson.video} aria-label={lesson.name} />}
       {lesson.description && <p className="lesson-description">{lesson.description}</p>}
       {webUrl(lesson.material) && <a className="button secondary" href={lesson.material} target="_blank" rel="noreferrer"><FileText size={17} /> {t('Materialni ochish')}</a>}
-      {error && <p role="alert">{error}</p>}
+      {error && <p role="alert">{t(error)}</p>}
       <div className="lesson-controls">
         <button type="button" className="button secondary" disabled={index === 0} onClick={() => open(index - 1)}><ArrowLeft size={16} /> {t('Oldingi')}</button>
         {complete.has(lesson.id) ? <span className="lesson-done"><CheckCircle2 size={17} /> {t('Tugatilgan')}</span>

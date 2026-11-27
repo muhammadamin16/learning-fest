@@ -61,6 +61,6 @@ export function ProfileForm({ role, fields, onSave }) {
       </label>;
     })}
     <button className="button primary">{t('Saqlash')}</button>
-    {status && <p role="status">{status}</p>}
+    {status && <p role="status">{t(status)}</p>}
   </form>;
 }

@@ -1,3 +1,4 @@
+import { useLocale } from '../../../features/locale/Locale';
 import './Requests.css';
 import { RecordManager } from '../../../components/RecordManager/RecordManager';
 
@@ -7,8 +8,9 @@ const fields = [
 ];
 
 export function Requests() {
+  const { t } = useLocale();
   return <section className="admin-requests">
-    <p>Shu brauzerda saytdan yuborilgan arizalarni ko‘ring va holatini yangilang.</p>
+    <p>{t('Shu brauzerda saytdan yuborilgan arizalarni ko‘ring va holatini yangilang.')}</p>
     <RecordManager fields={fields} storageKey="learning-fest.requests" allowAdd={false} />
   </section>;
 }

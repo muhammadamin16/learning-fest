@@ -73,6 +73,6 @@ export function ReportActions({ title, filename = 'learning-fest-hisobot', colum
   return <div className="report-actions">
     <button type="button" className="button secondary" disabled={pending || !rows.length} onClick={download}><Download size={16} /> {pending ? t('Yuklanmoqda…') : 'Excel (.xlsx)'}</button>
     <button type="button" className="button secondary" disabled={!rows.length} onClick={print}><Printer size={16} /> {t('PDF / Chop etish')}</button>
-    {error && <p role="alert">{error}</p>}
+    {error && <p role="alert">{t(error)}</p>}
   </div>;
 }

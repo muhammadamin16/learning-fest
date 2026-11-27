@@ -35,7 +35,7 @@ export function RecordManager({ collection, fields, seed = [], allowAdd = true, 
     event.preventDefault();
     const values = Object.fromEntries([...new FormData(event.currentTarget)].map(([name, value]) => [name, value.trim()]));
     if (!values[fields[0][0]]) {
-      setError(fields[0][1] + ' maydonini to‘ldiring.');
+      setError('Maydonni to‘ldiring');
       return;
     }
     const validationError = validate?.(values);
@@ -53,7 +53,7 @@ export function RecordManager({ collection, fields, seed = [], allowAdd = true, 
   return <section className="record-manager">
     {header?.(records)}
     {allowAdd && <button className="button primary" type="button" onClick={() => { setEditing({}); setDeleting(null); setError(''); }}><Plus size={17} /> {t('Qo‘shish')}</button>}
-    {error && <p role="alert">{error}</p>}
+    {error && <p role="alert">{t(error)}</p>}
     {editing && <form className="card account-editor" onSubmit={save} key={editing.id ?? 'new'}>
       <h2>{t(editing.id ? 'Tahrirlash' : 'Yangi yozuv')}</h2>
       <div className="account-fields">
@@ -67,15 +67,15 @@ export function RecordManager({ collection, fields, seed = [], allowAdd = true, 
       <div className="account-actions"><button className="button primary">{t('Saqlash')}</button><button type="button" className="button secondary" onClick={() => { setEditing(null); setError(''); }}>{t('Bekor qilish')}</button></div>
     </form>}
     {deleting && <div className="card account-editor" role="group" aria-label={t('O‘chirishni tasdiqlash')}>
-      <p><strong>{deleting[fields[0][0]]}</strong> yozuvi o‘chirilsinmi?</p>
+      <p><strong>{deleting[fields[0][0]]}</strong> — {t('Yozuv o‘chirilsinmi?')}</p>
       <div className="account-actions"><button type="button" className="button danger" onClick={() => store(records.filter(item => item.id !== deleting.id))}>{t('O‘chirishni tasdiqlash')}</button><button type="button" className="button secondary" onClick={() => setDeleting(null)}>{t('Bekor qilish')}</button></div>
     </div>}
     <Table columns={[...columns, 'Amallar']} rows={rows} renderCell={(value, column, row) => {
-      if (column !== fields.length) return value;
+      if (column !== fields.length) return Array.isArray(fields[column][2]) ? t(value) : value;
       const record = records[rows.indexOf(row)];
       return <div className="account-actions">
-        <button type="button" className="icon-button" aria-label={'Tahrirlash: ' + record[fields[0][0]]} onClick={() => { setEditing(record); setDeleting(null); setError(''); }}><Pencil size={16} /></button>
-        <button type="button" className="icon-button" aria-label={'O‘chirish: ' + record[fields[0][0]]} onClick={() => { setDeleting(record); setEditing(null); setError(''); }}><Trash2 size={16} /></button>
+        <button type="button" className="icon-button" aria-label={t('Tahrirlash') + ': ' + record[fields[0][0]]} onClick={() => { setEditing(record); setDeleting(null); setError(''); }}><Pencil size={16} /></button>
+        <button type="button" className="icon-button" aria-label={t('O‘chirish') + ': ' + record[fields[0][0]]} onClick={() => { setDeleting(record); setEditing(null); setError(''); }}><Trash2 size={16} /></button>
       </div>;
     }} />
   </section>;

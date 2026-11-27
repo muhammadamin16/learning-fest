@@ -43,7 +43,7 @@ export function SessionManager({ scope = 'self' }) {
       <div><h2>{t('Faol sessiyalar')}</h2><p>{t('Shu brauzerda ochilgan sessiyalar. Boshqa qurilmalarni boshqarish server orqali ishlaydi.')}</p></div>
       {visible.length > 0 && <button className="button secondary" type="button" onClick={() => setConfirm({ ids: visible.map(item => item.id), label: 'Barcha ko‘rinadigan sessiyalar' })}>{t('Barchasini yakunlash')}</button>}
     </div>
-    {error && <p role="alert">{error}</p>}
+    {error && <p role="alert">{t(error)}</p>}
     {confirm && <div className="session-confirm" role="group" aria-label="Sessiyani yakunlashni tasdiqlash">
       <strong>{confirm.label} yakunlansinmi?</strong>
       <button className="button primary" type="button" onClick={end}>{t('Yakunlashni tasdiqlash')}</button>

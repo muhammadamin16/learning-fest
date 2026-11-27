@@ -67,7 +67,7 @@ function ExamRunner({ exam, session, draft, setDraft, storageKey, onFinish }) {
           : <textarea aria-label={'Javob ' + (index + 1)} rows={3} maxLength={2500} value={draft.answers[question.id] ?? ''} onChange={event => answer(question.id, event.target.value)} />}
       </fieldset>;
     })}
-    {error && <p role="alert">{error}</p>}
+    {error && <p role="alert">{t(error)}</p>}
     {confirm ? <div className="account-actions"><button className="button primary" onClick={finish}>{t('Topshirishni tasdiqlash')}</button><button className="button secondary" onClick={() => setConfirm(false)}>{t('Davom etish')}</button></div>
       : <button className="button primary" onClick={() => seconds ? setConfirm(true) : finish()}>{t(seconds ? 'Testni topshirish' : 'Natijani saqlash')}</button>}
   </article>;
@@ -107,7 +107,7 @@ export function Exams() {
   if (selected && draft) return <ExamRunner exam={selected} draft={draft} setDraft={setDraft} session={session} storageKey={keyFor(selected)} onFinish={onFinish} />;
 
   return <section className="student-exams">
-    {error && <p role="alert">{error}</p>}
+    {error && <p role="alert">{t(error)}</p>}
     {!exams.length && <Empty title={t('Testlar yo‘q')}>{t('Kursingizga biriktirilgan testlar shu yerda ko‘rinadi.')}</Empty>}
     <div className="exam-list">{exams.map(exam => {
       const questions = listRecords(recordKey('exam-questions.' + exam.id, session.owner), exam.id === firstExam.id ? firstQuestions : []);

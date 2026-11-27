@@ -46,7 +46,7 @@ export function Homework() {
         {editing?.id === task.id
           ? <form onSubmit={submit}>
             <label>{t('Javob yoki material havolasi')}<textarea name="answer" rows={4} required maxLength={3000} defaultValue={record?.answer} /></label>
-            {error && <p role="alert">{error}</p>}
+            {error && <p role="alert">{t(error)}</p>}
             <div className="account-actions"><button className="button primary">{t('Topshirish')}</button><button className="button secondary" type="button" onClick={() => setEditing(null)}>{t('Bekor qilish')}</button></div>
           </form>
           : (!record || record.status === 'Qayta bajarish') && <button className="button primary" onClick={() => { setEditing(task); setError(''); }}>{t('Vazifani bajarish')}</button>}

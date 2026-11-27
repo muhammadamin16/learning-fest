@@ -2,16 +2,19 @@ import { createContext, useContext, useEffect, useState } from 'react';
 import { readStorage, writeStorage } from '../../lib/storage';
 import { messages } from './messages';
 
-export const languages = { uz: 'O‘zbekcha', ru: 'Русский', en: 'English' };
+export const languages = { en: 'English', uz: 'O‘zbekcha', ru: 'Русский' };
+const defaultLocale = 'en';
 const LocaleContext = createContext(null);
 
 export function LocaleProvider({ children }) {
   const [locale, setLocale] = useState(() => {
-    const value = readStorage('learning-fest.locale', 'uz');
-    return Object.hasOwn(languages, value) ? value : 'uz';
+    const value = readStorage('learning-fest.locale', defaultLocale);
+    return Object.hasOwn(languages, value) ? value : defaultLocale;
   });
   useEffect(() => {
     document.documentElement.lang = locale;
+    const title = messages['Onlayn ta’lim platformasi']?.[locale] ?? 'Onlayn ta’lim platformasi';
+    document.title = 'Learning Fest — ' + title;
     writeStorage('learning-fest.locale', locale);
   }, [locale]);
   const t = value => messages[value]?.[locale] ?? value;
